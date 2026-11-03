@@ -1,4 +1,4 @@
-# Kurs 261-300906: Python Intensivkurs
+# Python - Einführung in Python Programmierung 
 
 Willkommen im Repository zum Python-Kompaktkurs! Dieser Kurs bietet eine fundierte Einführung in die Programmierung mit Python, optimiert für Problemlösungskompetenz und sauberes Software-Design.
 
