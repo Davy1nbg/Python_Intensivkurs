@@ -12,5 +12,5 @@ Willkommen im Repository zum Python-Kompaktkurs! Dieser Kurs bietet eine fundier
 | **03** | [Iteration](content/W3__Iterationen_und_Schleifen.ipynb) | Effiziente Schleifen & Iteratoren |
 | **04** | [Modularisierung](content/W4__Funktionen_und_Modularisierung.ipynb) | Funktionen, Scope & Module (DRY-Prinzip) |
 | **05** | [OOP I](content/W5_Objektorientierte_Programmierung.ipynb) | Klassen, Objekte & Methoden |
-| **06** | Wiederholung & Kursabschluss
+| **06** | [Wiederholung & Kursabschluss](https://davy1nbg.github.io/Python_Intensivkurs/files/der-verlorene-ausweis.html)
 
