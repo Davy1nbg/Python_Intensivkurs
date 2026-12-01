@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Der verlorene Ausweis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* VOICE everyday learning, krimi narration on a campus odyssey
+   IDEA the lost library card plus a route map of campus stations, like a case file
+   PICTURE the library card with a VERMISST stamp; the route of seven stations below it
+   COLOUR Python blue field, white paper, Python yellow accent, stamp red only for stamps
+   TYPE Special Elite for case headings, IBM Plex Sans body, JetBrains Mono code
+   LAYOUT header: title+status left, card right; route strip; content + notebook aside; phone stacks */
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f5f6f8, #0b1016);
+      --paper: light-dark(#ffffff, #121a23);
+      --ink: light-dark(#15212c, #e4ebf2);
+      --muted: light-dark(#4d5b69, #9eacb9);
+      --line: light-dark(#d3dae2, #26323e);
+      --blue: light-dark(#2b5b84, #163654);
+      --blue-ink: light-dark(#245078, #8cc0ee);
+      --yellow: #ffd43b;
+      --red: #c0392b;
+      --scene: light-dark(#fff7d6, #231e0c);
+      --merk: light-dark(#fff3bf, #2b250c);
+      --falle: light-dark(#fde8e6, #2c1514);
+      --extra: light-dark(#e6f0f9, #132538);
+      --deep: light-dark(#f1f4f8, #0f161e);
+      --code: #0f1a24;
+    }
+
+    :root[data-theme=light] {
+      color-scheme: light
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.6 "IBM Plex Sans", system-ui, sans-serif;
+      overflow-x: clip
+    }
+
+    button {
+      font: inherit
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: .86em;
+      background: light-dark(#eef2f6, #1c2733);
+      padding: 1px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere
+    }
+
+    .top {
+      background: var(--blue);
+      color: #fff;
+      padding: clamp(24px, 4vw, 48px) max(5vw, 16px) clamp(20px, 3vw, 36px)
+    }
+
+    .top-in {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: clamp(20px, 4vw, 56px);
+      align-items: center
+    }
+
+    .top h1 {
+      font-family: "Special Elite", monospace;
+      font-weight: 400;
+      font-size: clamp(34px, 5.2vw, 52px);
+      line-height: 1.05;
+      margin: 0 0 12px;
+      letter-spacing: -.01em;
+      text-wrap: balance
+    }
+
+    .top .lead {
+      font-size: 18px;
+      max-width: 34em;
+      margin: 0 0 20px;
+      color: #e3edf7
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .fact {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 8px;
+      padding: 8px 14px
+    }
+
+    .fact b {
+      display: block;
+      font-size: 20px;
+      color: var(--yellow);
+      white-space: nowrap
+    }
+
+    .fact span {
+      font-size: 13px;
+      color: #d5e3f0
+    }
+
+    .cardwrap {
+      display: flex;
+      justify-content: center
+    }
+
+    .cardwrap svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .35))
+    }
+
+    .stamp-g {
+      transition: transform .5s
+    }
+
+    .route {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .route ol {
+      list-style: none;
+      margin: 0 auto;
+      max-width: 1240px;
+      padding: 18px max(5vw, 16px) 14px;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x proximity
+    }
+
+    .route li {
+      flex: 1 0 128px;
+      position: relative;
+      scroll-snap-align: start
+    }
+
+    .route li::before {
+      content: "";
+      position: absolute;
+      top: 21px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--line)
+    }
+
+    .route li:first-child::before {
+      left: 50%
+    }
+
+    .route li:last-child::before {
+      right: 50%
+    }
+
+    .route li.done::before {
+      background: var(--blue-ink)
+    }
+
+    .stop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      background: none;
+      border: 0;
+      padding: 0 4px 4px;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      border-radius: 8px
+    }
+
+    .stop:disabled {
+      cursor: not-allowed;
+      color: var(--muted)
+    }
+
+    .stop:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 2px
+    }
+
+    .node {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      border: 3px solid var(--line);
+      font-weight: 700;
+      font-size: 16px
+    }
+
+    .unlocked .node {
+      border-color: var(--blue-ink);
+      color: var(--blue-ink)
+    }
+
+    .done .node {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #1b2530
+    }
+
+    .active .node {
+      background: var(--blue-ink);
+      border-color: var(--blue-ink);
+      color: var(--paper);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue-ink) 25%, transparent)
+    }
+
+    .node svg {
+      width: 18px;
+      height: 18px
+    }
+
+    .stop .pl {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.25
+    }
+
+    .stop .tm {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap
+    }
+
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px max(5vw, 16px) 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 24px;
+      align-items: start
+    }
+
+    .doc {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: clamp(20px, 3.4vw, 44px)
+    }
+
+    .dochead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px 18px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 22px
+    }
+
+    .dochead .where {
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .dochead h2 {
+      font-family: "Special Elite", monospace;
+      font-weight: 400;
+      font-size: clamp(28px, 3.6vw, 38px);
+      line-height: 1.1;
+      margin: 2px 0 0
+    }
+
+    .topic {
+      border: 2px solid var(--blue-ink);
+      color: var(--blue-ink);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transform: rotate(-2deg)
+    }
+
+    .doc h3 {
+      font-family: "Special Elite", monospace;
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.2;
+      margin: 34px 0 10px;
+      color: var(--blue-ink)
+    }
+
+    .doc h4 {
+      font-size: 17px;
+      margin: 0 0 6px
+    }
+
+    .doc p,
+    .doc li {
+      max-width: 68ch
+    }
+
+    .doc ul,
+    .doc ol {
+      padding-left: 22px
+    }
+
+    .goals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0 !important;
+      margin: 14px 0 0
+    }
+
+    .goals li {
+      background: var(--extra);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 14.5px
+    }
+
+    .scene {
+      background: var(--scene);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 0 0 8px
+    }
+
+    .scene p {
+      margin: 0 0 10px
+    }
+
+    .scene p:last-child {
+      margin: 0
+    }
+
+    .scene .say {
+      font-style: italic
+    }
+
+    pre.py {
+      background: var(--code);
+      color: #e6edf3;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+      font: 14px/1.6 "JetBrains Mono", ui-monospace, monospace;
+      tab-size: 4
+    }
+
+    pre.py .cm {
+      color: #8fa9bf;
+      font-style: italic
+    }
+
+    pre.py .st {
+      color: #ffd866
+    }
+
+    pre.py .kw {
+      color: #7cc4ff;
+      font-weight: 600
+    }
+
+    pre.py .kc {
+      color: #ff9e7a
+    }
+
+    pre.py .dc {
+      color: #c9a7ff
+    }
+
+    .box {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 18px 0
+    }
+
+    .box .bt {
+      font-weight: 700;
+      margin-bottom: 4px
+    }
+
+    .box p {
+      margin: 0 0 8px
+    }
+
+    .box p:last-child,
+    .box ul:last-child,
+    .box ol:last-child {
+      margin-bottom: 0
+    }
+
+    .merk {
+      background: var(--merk)
+    }
+
+    .falle {
+      background: var(--falle)
+    }
+
+    .extra {
+      background: var(--extra)
+    }
+
+    .selbst {
+      border: 2px dashed var(--line)
+    }
+
+    .selbst li {
+      margin-bottom: 10px
+    }
+
+    .selbst li p {
+      margin: 0
+    }
+
+    .task {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0
+    }
+
+    .task p {
+      margin: 0 0 8px
+    }
+
+    details>summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-ink);
+      min-height: 32px;
+      display: list-item;
+      padding: 4px 0
+    }
+
+    details>summary:focus-visible {
+      outline: 3px solid var(--blue-ink);
+      outline-offset: 2px;
+      border-radius: 4px
+    }
+
+    details .ans {
+      margin: 6px 0 4px;
+      padding: 10px 14px;
+      background: var(--extra);
+      border-radius: 8px
+    }
+
+    details .ans p {
+      margin: 0 0 6px
+    }
+
+    details .ans p:last-child {
+      margin: 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px
+    }
+
+    .tw {
+      overflow-x: auto;
+      margin: 12px 0 18px
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .quizcall {
+      margin-top: 34px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .quizcall p {
+      margin: 0;
+      max-width: 44ch;
+      color: #e3edf7
+    }
+
+    .deep {
+      margin-top: 34px;
+      background: var(--deep);
+      border: 2px dashed var(--line);
+      border-radius: 12px;
+      padding: 20px 22px
+    }
+
+    .deep h3 {
+      margin-top: 0 !important
+    }
+
+    .deep .tag {
+      display: inline-block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px
+    }
+
+    .deep>details>summary {
+      font-size: 17px
+    }
+
+    .deepq {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line)
+    }
+
+    .deepq p {
+      margin: 0;
+      max-width: 46ch;
+      font-size: 15.5px;
+      color: var(--muted)
+    }
+
+    .btn {
+      background: var(--yellow);
+      color: #1b2530;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 22px;
+      min-height: 44px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .btn:hover {
+      filter: brightness(1.05)
+    }
+
+    .btn.alt {
+      background: var(--blue-ink);
+      color: var(--paper)
+    }
+
+    .btn:focus-visible,
+    .ghost:focus-visible,
+    .opt:focus-visible {
+      outline: 3px solid var(--blue-ink);
+      outline-offset: 2px
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 10px 16px;
+      min-height: 44px;
+      cursor: pointer
+    }
+
+    .ghost:hover {
+      background: color-mix(in srgb, var(--ink) 6%, transparent)
+    }
+
+    .locked {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted)
+    }
+
+    .locked svg {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 10px
+    }
+
+    aside {
+      position: sticky;
+      top: 16px;
+      display: grid;
+      gap: 16px
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px
+    }
+
+    .panel h2 {
+      font-family: "Special Elite", monospace;
+      font-weight: 400;
+      font-size: 22px;
+      margin: 0 0 10px
+    }
+
+    .meter {
+      height: 10px;
+      border-radius: 5px;
+      background: var(--line);
+      overflow: hidden;
+      margin: 6px 0 4px
+    }
+
+    .meter i {
+      display: block;
+      height: 100%;
+      background: var(--yellow);
+      transition: width .4s
+    }
+
+    .small {
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .clues {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px
+    }
+
+    .clues li {
+      font-size: 14.5px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--yellow) 18%, var(--paper))
+    }
+
+    .clues li.no {
+      background: transparent;
+      border: 1px dashed var(--line);
+      color: var(--muted)
+    }
+
+    .clues b {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .clues .vt {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue-ink)
+    }
+
+    form.code {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px
+    }
+
+    form.code input {
+      flex: 1 1 140px;
+      font: 16px "JetBrains Mono", monospace;
+      padding: 10px 12px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      text-transform: uppercase
+    }
+
+    form.code input:focus-visible {
+      outline: 3px solid var(--blue-ink);
+      outline-offset: 1px
+    }
+
+    #codeMsg {
+      min-height: 1.4em;
+      margin: 8px 0 0
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 15, .72);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      z-index: 50;
+      padding: 24px 14px;
+      overflow-y: auto
+    }
+
+    .overlay.open {
+      display: flex
+    }
+
+    .modal {
+      background: var(--paper);
+      color: var(--ink);
+      max-width: 720px;
+      width: 100%;
+      border-radius: 14px;
+      padding: clamp(18px, 3vw, 30px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .45)
+    }
+
+    .mhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 12px
+    }
+
+    .mhead h3 {
+      font-family: "Special Elite", monospace;
+      font-weight: 400;
+      font-size: 22px;
+      margin: 0
+    }
+
+    .mhead .ghost,
+    .mhead .small {
+      flex: none;
+      white-space: nowrap
+    }
+
+    .mhead .ghost {
+      padding: 8px 12px
+    }
+
+    .qbar {
+      height: 6px;
+      background: var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 16px
+    }
+
+    .qbar i {
+      display: block;
+      height: 100%;
+      background: var(--blue-ink)
+    }
+
+    .qtext {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 6px
+    }
+
+    .opts {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .opt {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      background: var(--bg);
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-height: 48px;
+      color: var(--ink);
+      cursor: pointer
+    }
+
+    .opt:hover {
+      border-color: var(--blue-ink)
+    }
+
+    .opt.sel {
+      border-color: var(--blue-ink);
+      background: color-mix(in srgb, var(--blue-ink) 12%, var(--paper))
+    }
+
+    .opt .k {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: .7
+    }
+
+    .opt.sel .k {
+      background: var(--blue-ink);
+      color: var(--paper);
+      border-color: var(--blue-ink);
+      opacity: 1
+    }
+
+    .mfoot {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px
+    }
+
+    .result {
+      text-align: center
+    }
+
+    .score {
+      font-family: "Special Elite", monospace;
+      font-size: clamp(44px, 8vw, 64px);
+      line-height: 1;
+      margin: 8px 0
+    }
+
+    .verdict {
+      display: inline-block;
+      border: 4px solid;
+      border-radius: 8px;
+      padding: 6px 18px;
+      font-family: "Special Elite", monospace;
+      font-size: 20px;
+      transform: rotate(-4deg);
+      margin: 10px 0 16px
+    }
+
+    .pass .score,
+    .pass .verdict {
+      color: var(--blue-ink)
+    }
+
+    .fail .score,
+    .fail .verdict {
+      color: var(--red)
+    }
+
+    .codeshow {
+      display: inline-block;
+      background: var(--code);
+      color: var(--yellow);
+      font: 600 22px "JetBrains Mono", monospace;
+      padding: 10px 18px;
+      border-radius: 8px;
+      margin: 6px 0;
+      white-space: nowrap
+    }
+
+    .cluebox {
+      background: var(--scene);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+      margin: 14px 0
+    }
+
+    .review {
+      text-align: left;
+      margin-top: 14px
+    }
+
+    .review details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px
+    }
+
+    .review summary {
+      color: var(--ink)
+    }
+
+    .review p {
+      margin: 8px 0 0;
+      font-size: 15.5px
+    }
+
+    .ok {
+      color: var(--blue-ink);
+      font-weight: 600
+    }
+
+    .bad {
+      color: var(--red);
+      font-weight: 600
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 0 16px 40px
+    }
+
+    @media(max-width:960px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      aside {
+        position: static
+      }
+    }
+
+    @media(max-width:760px) {
+      .top-in {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .cardwrap svg {
+        max-width: 380px
+      }
+    }
+
+    @media(max-width:600px) {
+      body {
+        font-size: 16px
+      }
+
+      .route li {
+        flex-basis: 112px
+      }
+
+      table {
+        font-size: 13px
+      }
+
+      th,
+      td {
+        padding: 6px 4px
+      }
+
+      .deep {
+        padding: 16px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .stamp-g,
+      .meter i {
+        transition: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top">
+    <div class="top-in">
+      <div>
+        <h1>Der verlorene Ausweis</h1>
+        <p class="lead">Ein Python-Krimi zur Wiederholung der fünf Kurswochen. Dein Bibliotheksausweis ist weg, das
+          letzte Exemplar deines Prüfungsbuchs liegt nur noch bis Freitag bereit. Jede Station auf dem Campus wiederholt
+          eine Woche des Kurses.</p>
+        <div class="facts">
+          <div class="fact"><b id="factClues">0 / 5</b><span>Spuren gesichert</span></div>
+          <div class="fact"><b>Fr, 18:00</b><span>Vormerkung läuft ab</span></div>
+          <div class="fact"><b id="factStatus">vermisst</b><span>Status des Ausweises</span></div>
+        </div>
+      </div>
+      <div class="cardwrap">
+        <svg viewBox="0 0 440 280" role="img" aria-labelledby="cardT">
+          <title id="cardT">Bibliotheksausweis von Kim Reuter</title>
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" />
+              <stop offset="1" stop-color="#e8eef4" />
+            </linearGradient>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#306998" />
+              <stop offset="1" stop-color="#3e7cb1" />
+            </linearGradient>
+            <clipPath id="cc">
+              <rect x="10" y="10" width="420" height="260" rx="18" />
+            </clipPath>
+          </defs>
+          <rect x="10" y="10" width="420" height="260" rx="18" fill="url(#cg)" />
+          <g clip-path="url(#cc)">
+            <rect x="10" y="10" width="420" height="64" fill="url(#hg)" />
+            <rect x="10" y="74" width="420" height="5" fill="#ffd43b" />
+            <circle cx="400" cy="250" r="90" fill="#306998" opacity=".06" />
+          </g>
+          <text x="30" y="38" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#d9e7f4">Hochschule
+            Nordhafen</text>
+          <text x="30" y="60" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="18"
+            fill="#fff">Universitätsbibliothek</text>
+          <g transform="translate(372 24)">
+            <path d="M10 0h12a8 8 0 0 1 8 8v8H14v4h-6a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#ffd43b" />
+            <path d="M30 16v8a8 8 0 0 1-8 8H10v-8h16v-4h4z" fill="#fff" opacity=".9" />
+            <circle cx="12" cy="6" r="2" fill="#306998" />
+          </g>
+          <rect x="30" y="96" width="96" height="120" rx="8" fill="#d6e0ea" />
+          <circle cx="78" cy="138" r="22" fill="#9fb3c6" />
+          <path d="M40 216c4-34 24-46 38-46s34 12 38 46z" fill="#9fb3c6" />
+          <text x="146" y="114" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5a6b7b">Name</text>
+          <text x="146" y="136" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="20"
+            fill="#15212c">Kim Reuter</text>
+          <text x="146" y="162" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5a6b7b">Ausweis-Nr.</text>
+          <text x="146" y="182" font-family="JetBrains Mono,monospace" font-size="16" fill="#15212c">4711 0815</text>
+          <text x="296" y="162" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5a6b7b">Gültig bis</text>
+          <text x="296" y="182" font-family="JetBrains Mono,monospace" font-size="16" fill="#15212c">09/2027</text>
+          <g id="barcode" transform="translate(146 200)"></g>
+          <g class="stamp-g" id="stampG" transform="translate(300 128) rotate(-14)">
+            <rect x="-104" y="-28" width="208" height="56" rx="8" fill="none" stroke-width="5" id="stampR"
+              stroke="#c0392b" />
+            <text id="stampT" x="0" y="12" text-anchor="middle" font-family="Special Elite,monospace" font-size="34"
+              fill="#c0392b">VERMISST</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <nav class="route" aria-label="Stationen der Ermittlung">
+    <ol id="route"></ol>
+  </nav>
+
+  <div class="layout">
+    <main class="doc" id="doc" tabindex="-1"></main>
+    <aside>
+      <section class="panel">
+        <h2>Notizbuch</h2>
+        <div class="small" id="progLabel">0 von 5 Stationen gelöst</div>
+        <div class="meter"><i id="progFill" style="width:0%"></i></div>
+        <div class="small" id="deepLabel">Vertiefungen: 0 von 5 (freiwillig)</div>
+        <ul class="clues" id="clues"></ul>
+      </section>
+      <section class="panel">
+        <h2>Zugangscode</h2>
+        <p class="small" style="margin:0">Nach jedem bestandenen Pflicht-Verhör bekommst du einen Code. Notiere ihn:
+          Damit setzt du die Ermittlung auf einem anderen Gerät fort.</p>
+        <form class="code" id="codeForm" autocomplete="off">
+          <label for="codeIn" class="small" style="flex-basis:100%">Code eingeben</label>
+          <input id="codeIn" name="code" placeholder="z. B. MODULO-…" spellcheck="false">
+          <button class="btn" type="submit">Öffnen</button>
+        </form>
+        <p class="small" id="codeMsg" role="status"></p>
+        <button class="ghost" id="resetBtn" type="button" style="margin-top:6px">Fortschritt zurücksetzen</button>
+      </section>
+    </aside>
+  </div>
+
+  <footer>Wiederholungsmodul zum Python-Kurs, Wochen 1 bis 5 · Alle Personen, Orte und Beispieldaten sind erfunden.
+  </footer>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Verhör">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script>
+    {
+      /* =========================================================
+         STATIONEN
+         ========================================================= */
+      const ST = [
+        { id: 0, place: "Eingang UB", time: "Mi 08:12", title: "Das Drehkreuz bleibt zu" },
+        { id: 1, place: "Ausleihtheke", time: "Mi 08:30", title: "Woche 1: Grundlagen" },
+        { id: 2, place: "Fundbüro", time: "Mi 10:15", title: "Woche 2: Datentypen & Verzweigungen" },
+        { id: 3, place: "Hausmeisterloge", time: "Mi 13:40", title: "Woche 3: Schleifen" },
+        { id: 4, place: "Sekretariat", time: "Do 09:05", title: "Woche 4: Funktionen & Module" },
+        { id: 5, place: "Rechenzentrum", time: "Fr 15:20", title: "Woche 5: Objektorientierung" },
+        { id: 6, place: "Lesesaal", time: "Fr 17:41", title: "Die Auflösung" }
+      ];
+      const CODES = { 1: "MODULO-2247", 2: "DICT-8831", 3: "SCHLEIFE-1904", 4: "RETURN-6672", 5: "SELF-3390" };
+      const THRESH = { p: 90, v: 90, f: 95 };
+      const CLUES = {
+        1: "Ausleihsystem: Ausweis 4711 0815 ist aktiv, nicht gesperrt. Letzter Scan: Dienstag, 21:58 Uhr, Drehkreuz Lernzentrum.",
+        2: "Fundbuch: Die Suche nach \"Bibliotheksausweis\" meldet \"Nicht gefunden\". Aber Hausmeister Kowalski hat Mittwoch um 06:10 eine Fundkiste aus dem Lernzentrum abgegeben.",
+        3: "Schließprotokoll, Di 22:51: \"Rundgang Lernzentrum. Karte steckte noch im Kopierer 3, in die Fundkiste gelegt.\"",
+        4: "Kopierkonto: Dienstag, 22:44 Uhr, 42 Seiten Altklausuren am Kopierer 3, bezahlt mit deinem Ausweis. Das warst du selbst. Ein Ersatzausweis dauert 5 Werktage: zu spät.",
+        5: "Objektliste der Fundstücke: ein Objekt mit bezeichnung = \"bibliotheksausweis \" (klein, mit Leerzeichen), fach = 12. Gesucht wurde \"Bibliotheksausweis\"."
+      };
+
+      /* =========================================================
+         CODEBEISPIELE (werden per Skript eingefärbt)
+         ========================================================= */
+      const CODE = {
+        intro: String.raw`# Einzeilige Kommentare beginnen mit einem Rautezeichen.
+
+""" Mehrzeilige Strings stehen in drei Anführungszeichen
+    und werden oft als Dokumentation verwendet.
+"""
+
+print(3 + 4)    # 7`,
+
+        /* ---------- Woche 1: Pflicht ---------- */
+        p1a: String.raw`studierende_anzahl = 150          # int
+durchschnittsnote = 1.7           # float
+kurs_name = "Python Basiskurs"    # str
+ist_aktiv = True                  # bool
+
+print(type(studierende_anzahl))   # <class 'int'>
+print(type(durchschnittsnote))    # <class 'float'>
+print(type(kurs_name))            # <class 'str'>
+print(type(ist_aktiv))            # <class 'bool'>
+
+# Dynamische Typisierung: dieselbe Variable bekommt später einen Wert anderen Typs
+wert = 42
+print(type(wert))                 # <class 'int'>
+wert = "zweiundvierzig"
+print(type(wert))                 # <class 'str'>`,
+        p1b: String.raw`kurs_name = "Python"     # gut: snake_case nach PEP 8
+kursName = "Python"      # erlaubt, aber kein PEP-8-Stil für Variablen
+_intern = 1              # erlaubt: beginnt mit Unterstrich
+2kurs = "Python"         # SyntaxError: beginnt mit einer Ziffer
+kurs-name = "Python"     # SyntaxError: der Bindestrich ist ein Minuszeichen
+pass = 5                 # SyntaxError: reserviertes Schlüsselwort`,
+        p1c: String.raw`a = 10
+b = 3
+
+print(a + b)    # 13
+print(a - b)    # 7
+print(a * b)    # 30
+print(a / b)    # 3.3333333333333335   Division: immer ein float
+print(a // b)   # 3                    Ganzzahldivision: Nachkommateil fällt weg
+print(a % b)    # 1                    Modulo: der Rest der Division
+print(a ** b)   # 1000                 Potenz: 10 hoch 3
+
+print(10 / 2)       # 5.0   float, auch wenn die Division aufgeht
+print(1 + 3 * 2)    # 7     Punkt vor Strich
+print((1 + 3) * 2)  # 8     Klammern zuerst`,
+        p1d: String.raw`alter = 20
+besitzt_ticket = True
+
+print(alter == 20)    # True    gleich
+print(alter != 20)    # False   ungleich
+print(alter > 18)     # True
+print(alter <= 18)    # False
+
+print(alter >= 18 and besitzt_ticket)   # True:  beide Bedingungen erfüllt
+print(alter < 18 or besitzt_ticket)     # True:  mindestens eine erfüllt
+print(not besitzt_ticket)               # False: Wahrheitswert umgedreht
+
+print(144 % 12 == 0)  # True:  Rest 0 heißt "ohne Rest teilbar"
+print(7 % 2 == 0)     # False: 7 ist ungerade`,
+        s1a: String.raw`laenge = 15
+breite = 10
+einheit = "cm"
+
+flaeche = laenge * breite
+print(f"Die Fläche beträgt {flaeche} {einheit}²")   # Die Fläche beträgt 150 cm²`,
+        s1b: String.raw`alter = 20
+besitzt_ticket = True
+
+zutritt = alter >= 18 and besitzt_ticket
+print(zutritt)        # True`,
+        s1c: String.raw`print(144 % 12 == 0)  # True`,
+
+        /* ---------- Woche 2: Pflicht ---------- */
+        p2a: String.raw`primzahlen = [2, 3, 5, 7]
+primzahlen.append(11)       # [2, 3, 5, 7, 11]   hinten anhängen
+primzahlen[0] = 1           # [1, 3, 5, 7, 11]   Listen sind veränderlich
+print(primzahlen[1])        # 3     der Index beginnt bei 0
+print(len(primzahlen))      # 5
+print(type(primzahlen))     # <class 'list'>
+
+koordinaten = (49.48, 8.46)
+print(koordinaten[0])       # 49.48   lesen geht
+print(type(koordinaten))    # <class 'tuple'>
+koordinaten[0] = 50.0       # TypeError: Tupel sind unveränderlich`,
+        p2b: String.raw`studierender = {
+    "name": "Mustermann",
+    "matrikelnummer": 123456,
+    "fakultaet": "BWL"
+}
+print(studierender["name"])          # Mustermann
+studierender["fakultaet"] = "VWL"    # Wert eines Schlüssels ändern
+studierender["semester"] = 3         # neuen Schlüssel anlegen
+print(len(studierender))             # 4
+
+print("name" in studierender)        # True:  Schlüssel existiert
+print("Mustermann" in studierender)  # False: in sucht nur unter den Schlüsseln
+print(studierender["note"])          # KeyError: diesen Schlüssel gibt es nicht`,
+        p2c: String.raw`name = "Kim"
+anzahl = 3
+print(f"Willkommen im Fundbüro, {name}.")      # Willkommen im Fundbüro, Kim.
+print(f"{name} sucht {anzahl} Gegenstände.")   # Kim sucht 3 Gegenstände.
+print(f"Doppelt so viele: {anzahl * 2}")       # Doppelt so viele: 6   (auch Ausdrücke gehen)`,
+        p2d: String.raw`testergebnis = 85
+
+if testergebnis >= 90:
+    bewertung = "Exzellent"
+elif testergebnis >= 75:
+    bewertung = "Gut"              # trifft zu: der Rest wird übersprungen
+elif testergebnis >= 50:
+    bewertung = "Bestanden"        # wäre auch wahr, wird aber nicht mehr geprüft
+else:
+    bewertung = "Nicht bestanden"
+
+print(f"Ergebnis: {bewertung}")    # Ergebnis: Gut`,
+        p2e: String.raw`bestand = 0
+if bestand > 0:
+    print("vorrätig")            # eingerückt: gehört zum if-Block
+print("Prüfung beendet")         # nicht eingerückt: läuft immer
+# Ausgabe: Prüfung beendet
+
+eingabe = input("Wie viele Schirme? ")   # der Nutzer tippt 3
+print(type(eingabe))                     # <class 'str'>
+anzahl = int(eingabe)                    # Umwandlung in eine Ganzzahl
+print(anzahl + 1)                        # 4
+print(eingabe + 1)                       # TypeError: str und int lassen sich nicht addieren`,
+        s2a: String.raw`module = ["Mathematik", "BWL", "Recht"]
+module.append("Statistik")      # 1. viertes Modul anhängen
+module[1] = "Informatik I"      # 2. zweites Element (Index 1!) ersetzen
+print(len(module))              # 3. Ausgabe: 4
+print(module)                   # ['Mathematik', 'Informatik I', 'Recht', 'Statistik']`,
+        s2b: String.raw`lager = {"Aepfel": 10, "Bananen": 5, "Birnen": 0}
+
+if lager["Birnen"] > 0:
+    print(f"Birnen vorrätig: {lager['Birnen']} Stück")
+else:
+    print("Nicht vorrätig")      # wird ausgegeben, Bestand ist 0`,
+        s2c: String.raw`zahl = int(input("Bitte eine ganze Zahl eingeben: "))
+
+if zahl > 0:
+    print("positiv")
+elif zahl < 0:
+    print("negativ")
+else:
+    print("Null")
+
+if zahl % 2 == 0:
+    print("gerade")      # klappt auch bei negativen Zahlen: -4 % 2 ergibt 0
+else:
+    print("ungerade")`,
+
+        /* ---------- Woche 3: Pflicht ---------- */
+        p3a: String.raw`raeume = ["Lesesaal", "Lernzentrum", "Kopierraum"]
+for raum in raeume:                 # raum nimmt nacheinander jeden Wert an
+    print(f"Kontrolliert: {raum}")
+
+schluessel = {"L1": "Lesesaal", "L2": "Lernzentrum"}
+for key, value in schluessel.items():   # Schlüssel und Wert zugleich
+    print(f"Schlüssel {key} öffnet {value}")
+# Schlüssel L1 öffnet Lesesaal
+# Schlüssel L2 öffnet Lernzentrum`,
+        p3b: String.raw`for i in range(4):          # range(stop):              0 1 2 3
+    print(i)
+for i in range(4, 8):       # range(start, stop):       4 5 6 7
+    print(i)
+for i in range(0, 10, 2):   # range(start, stop, step): 0 2 4 6 8
+    print(i)
+for i in range(5, 0, -1):   # negative Schrittweite:    5 4 3 2 1
+    print(i)`,
+        p3c: String.raw`grenzwert = 3                # 1. Initialisierung vor der Schleife
+zaehler = 0
+
+while zaehler < grenzwert:   # 2. Abbruchbedingung, vor jedem Durchlauf geprüft
+    print(f"Durchlauf Nummer: {zaehler}")
+    zaehler += 1             # 3. Aktualisierung, kurz für zaehler = zaehler + 1
+# Durchlauf Nummer: 0
+# Durchlauf Nummer: 1
+# Durchlauf Nummer: 2`,
+        p3d: String.raw`protokoll = ["Lesesaal ok", "Fenster offen", "Kopierer 3: Karte gefunden", "Keller ok"]
+for eintrag in protokoll:
+    if "Kopierer" in eintrag:        # in prüft hier, ob der Text vorkommt
+        print(f"Treffer: {eintrag}")
+        break                        # Schleife sofort verlassen
+    print(f"geprüft: {eintrag}")
+# geprüft: Lesesaal ok
+# geprüft: Fenster offen
+# Treffer: Kopierer 3: Karte gefunden      ("Keller ok" wird nie geprüft)
+
+werte = [10, -5, 20, -1, 30]
+for w in werte:
+    if w < 0:
+        continue                     # nur diesen Durchlauf überspringen
+    print(w)                         # 10, 20, 30
+
+for eintrag in protokoll:
+    pass                             # Platzhalter: hier kommt später Code hin`,
+        s3a: String.raw`n = int(input("Bis zu welcher Zahl summieren? "))
+summe = 0
+for i in range(1, n + 1):     # n + 1, weil stop nicht mehr dazugehört
+    summe += i
+print(f"Summe von 1 bis {n}: {summe}")   # bei n = 100: 5050`,
+        s3b: String.raw`zahl = int(input("Welche Zahl? "))
+for faktor in range(1, 11):
+    print(f"{zahl} x {faktor} = {zahl * faktor}")
+# bei 7:  7 x 1 = 7  ...  7 x 10 = 70`,
+        s3c: String.raw`while True:
+    eingabe = input("Türcode: ")
+    if eingabe == "Nordhafen2026":
+        print("Zugang gewährt.")
+        break                         # einziger Ausweg aus der Schleife
+    print("Falsch, bitte erneut versuchen.")`,
+        s3d: String.raw`werte = [10, -5, 20, -1, 30]
+for w in werte:
+    if w < 0:
+        continue
+    print(w)        # 10, 20, 30`,
+
+        /* ---------- Woche 4: Pflicht ---------- */
+        p4a: String.raw`def begruessung():
+    print("Willkommen im Studierendensekretariat.")
+
+begruessung()                       # erst der Aufruf führt den Code aus
+
+def berechne_produkt(a, b):         # a und b sind Parameter
+    return a * b                    # Rückgabewert
+
+ergebnis = berechne_produkt(7, 6)   # 7 und 6 sind die Argumente
+print(f"Das Ergebnis ist: {ergebnis}")   # Das Ergebnis ist: 42`,
+        p4b: String.raw`def gebuehr_anzeigen(tage):
+    print(tage * 0.5)            # zeigt nur an
+
+def gebuehr_berechnen(tage):
+    return tage * 0.5            # gibt den Wert zurück
+
+x = gebuehr_anzeigen(4)          # Ausgabe: 2.0
+print(x)                         # None: es wurde nichts zurückgegeben
+y = gebuehr_berechnen(4)         # keine Ausgabe
+print(y + 1)                     # 3.0: mit dem Wert lässt sich weiterrechnen
+
+def pruefe_alter(alter):
+    if alter < 18:
+        return "minderjährig"    # die Funktion endet hier sofort
+    return "volljährig"
+    print("wird nie erreicht")   # Code nach return läuft nicht`,
+        p4c: String.raw`gebuehr = 15                     # globale Variable
+
+def scope_test():
+    x = 100                      # lokale Variable
+    print(x)                     # 100
+    print(gebuehr)               # 15: globale Variablen sind lesbar
+
+scope_test()
+print(x)                         # NameError: x existiert nur in der Funktion
+
+def setze_gebuehr():
+    gebuehr = 20                 # erzeugt eine NEUE lokale Variable
+
+setze_gebuehr()
+print(gebuehr)                   # 15: die globale ist unverändert
+
+def setze_gebuehr_global():
+    global gebuehr               # möglich, aber schlechter Stil
+    gebuehr = 20
+
+setze_gebuehr_global()
+print(gebuehr)                   # 20`,
+        p4d: String.raw`import math
+import random
+
+print(f"Wurzel aus 16: {math.sqrt(16)}")    # Wurzel aus 16: 4.0
+print(f"Pi: {math.pi}")                     # Pi: 3.141592653589793
+print(random.randint(1, 6))                 # Zufallszahl von 1 bis 6, beide Grenzen inklusive
+print(random.choice(["A", "B", "C"]))       # zufälliges Element einer Liste
+print(random.sample(range(1, 50), 6))       # 6 verschiedene Zahlen von 1 bis 49
+
+from math import sqrt                       # nur eine einzelne Funktion importieren
+print(sqrt(25))                             # 5.0, ohne "math." davor`,
+        p4e: String.raw`# Datei hilfsfunktionen.py
+def utility():
+    return "Nützliche Funktion"
+
+if __name__ == "__main__":
+    # läuft nur, wenn hilfsfunktionen.py direkt gestartet wird
+    print("Testlauf: " + utility())
+
+
+# Datei programm.py im selben Ordner
+import hilfsfunktionen
+print(hilfsfunktionen.utility())   # Nützliche Funktion   (der Testlauf erscheint nicht)`,
+        s4a: String.raw`import math
+
+def kreis_eigenschaften(radius):
+    flaeche = math.pi * radius ** 2
+    umfang = 2 * math.pi * radius
+    return flaeche, umfang          # zwei Werte: Python liefert sie als Tupel
+
+f, u = kreis_eigenschaften(3)       # das Tupel wird auf zwei Variablen verteilt
+print(f"Fläche: {f:.2f}, Umfang: {u:.2f}")   # Fläche: 28.27, Umfang: 18.85
+# :.2f rundet die Anzeige auf zwei Nachkommastellen`,
+        s4b: String.raw`def scope_test():
+    x = 100
+    print(x)
+
+scope_test()     # Ausgabe: 100
+print(x)         # NameError: name 'x' is not defined`,
+        s4c: String.raw`import random
+
+# Variante A: nur mit Mitteln aus dem Kurs
+ziehung = []
+while len(ziehung) < 6:
+    zahl = random.randint(1, 49)
+    if zahl not in ziehung:          # Doppelte überspringen
+        ziehung.append(zahl)
+ziehung.sort()                       # Liste aufsteigend sortieren
+print(ziehung)
+
+# Variante B: kürzer mit random.sample und sorted
+print(sorted(random.sample(range(1, 50), 6)))`,
+
+        /* ---------- Woche 5: Pflicht ---------- */
+        p5a: String.raw`class Student:
+    # Der Konstruktor initialisiert die Instanzattribute
+    def __init__(self, name, matrikelnummer):
+        self.name = name
+        self.matrikelnummer = matrikelnummer
+        self.kurse = []               # jedes Objekt bekommt seine eigene leere Liste
+
+student1 = Student("Max Mustermann", "12345")     # Instanziierung
+student2 = Student("Erika Musterfrau", "67890")
+
+print(student1.name)             # Max Mustermann   (Punkt-Notation)
+print(student2.matrikelnummer)   # 67890`,
+        p5b: String.raw`class Student:
+    universitaet = "Hochschule Nordhafen"    # Klassenattribut: für alle gleich
+
+    def __init__(self, name, matrikelnummer):
+        self.name = name                     # Instanzattribute: je Objekt
+        self.matrikelnummer = matrikelnummer
+        self.kurse = []
+
+    def kurs_einschreiben(self, kursname):
+        if kursname not in self.kurse:
+            self.kurse.append(kursname)
+            print(f"Einschreibung für {kursname} erfolgreich.")
+
+    def zeige_info(self):
+        print(f"Student: {self.name} | Universität: {self.universitaet}")
+
+anna = Student("Anna", "11111")
+bernd = Student("Bernd", "22222")
+
+anna.kurs_einschreiben("Python")   # Einschreibung für Python erfolgreich.
+anna.kurs_einschreiben("Python")   # keine Ausgabe: schon eingeschrieben
+print(anna.kurse)                  # ['Python']
+print(bernd.kurse)                 # []   jedes Objekt hat seine eigene Liste
+
+anna.zeige_info()                  # Student: Anna | Universität: Hochschule Nordhafen
+Student.universitaet = "TU Nordhafen"   # Klassenattribut über die Klasse ändern
+bernd.zeige_info()                 # Student: Bernd | Universität: TU Nordhafen`,
+        p5c: String.raw`class Zaehler:
+    def __init__(self):
+        self.stand = 0             # Attribut: bleibt am Objekt erhalten
+
+    def erhoehen(self):
+        self.stand += 1            # ändert das Attribut
+
+    def falsch_erhoehen(self):
+        neu = self.stand + 1       # lokale Variable: nach der Methode verschwunden
+
+z = Zaehler()
+z.erhoehen()
+z.falsch_erhoehen()
+print(z.stand)                     # 1
+
+class Leer:
+    pass                           # kein eigenes __init__
+
+objekt = Leer()                    # funktioniert: Python nutzt das geerbte Standard-__init__
+Leer("Kim")                        # TypeError: das Standard-__init__ nimmt keine Argumente`,
+        s5a: String.raw`class Buch:
+    verlag = "Campus-Verlag Nordhafen"      # optionales Klassenattribut
+
+    def __init__(self, titel, autor, isbn):
+        self.titel = titel
+        self.autor = autor
+        self.isbn = isbn
+        self.ausgeliehen = False            # Standard: im Regal
+
+    def ausleihen(self):
+        if self.ausgeliehen:
+            print(f"»{self.titel}« ist bereits verliehen.")
+        else:
+            self.ausgeliehen = True
+            print(f"»{self.titel}« wurde ausgeliehen.")
+
+    def zurueckgeben(self):
+        self.ausgeliehen = False
+        print(f"»{self.titel}« wurde zurückgegeben.")
+
+    def info_anzeigen(self):
+        if self.ausgeliehen:
+            status = "verliehen"
+        else:
+            status = "verfügbar"
+        print(f"Titel:  {self.titel}")
+        print(f"Autor:  {self.autor}")
+        print(f"ISBN:   {self.isbn}")
+        print(f"Verlag: {self.verlag}")
+        print(f"Status: {status}")
+
+
+# Validierung mit zwei Büchern (Beispieldaten erfunden)
+buch1 = Buch("Python für Prüflinge", "R. Sommer", "978-3-00-000001-1")
+buch2 = Buch("Datenbanken kompakt", "L. Achterberg", "978-3-00-000002-8")
+
+buch1.ausleihen()        # »Python für Prüflinge« wurde ausgeliehen.
+buch1.ausleihen()        # »Python für Prüflinge« ist bereits verliehen.
+buch1.info_anzeigen()    # ... Status: verliehen
+buch2.info_anzeigen()    # ... Status: verfügbar
+buch1.zurueckgeben()     # »Python für Prüflinge« wurde zurückgegeben.`,
+
+        /* ---------- Finale ---------- */
+        f1: String.raw`class Fundstueck:
+    def __init__(self, bezeichnung, fach):
+        self.bezeichnung = bezeichnung
+        self.fach = fach
+
+fundstuecke = [
+    Fundstueck("Regenschirm", 3),
+    Fundstueck("Schal", 7),
+    Fundstueck("bibliotheksausweis ", 12),   # so hat der Nachtdienst getippt
+]
+
+gefunden = False
+for f in fundstuecke:
+    if f.bezeichnung == "Bibliotheksausweis":
+        print(f"Gefunden in Fach {f.fach}")
+        gefunden = True
+        break
+if not gefunden:
+    print("Nicht gefunden.")      # genau das sah Frau Okafor`,
+        f2: String.raw`gesucht = "Bibliotheksausweis"
+for f in fundstuecke:
+    # strip() entfernt Leerzeichen am Rand, lower() macht alles klein
+    if f.bezeichnung.strip().lower() == gesucht.strip().lower():
+        print(f"Gefunden in Fach {f.fach}")    # Gefunden in Fach 12
+        break`,
+        f3: String.raw`buch = Buch("Python für Prüflinge", "R. Sommer", "978-3-00-000001-1")
+buch.ausleihen()      # »Python für Prüflinge« wurde ausgeliehen.`,
+
+        /* ---------- Vertiefungen (freiwillig) ---------- */
+        v1a: String.raw`bool(0), bool(""), bool([]), bool({}), bool(()), bool(set()), bool(None)
+# => alle False ("falsy")
+bool(4), bool(-6), bool("0"), bool([0])
+# => alle True ("truthy")
+
+True + True      # => 2    True ist intern 1, False ist 0
+0 == False       # => True
+
+0 and 2          # => 0    and liefert den ersten falsy-Wert (oder den letzten)
+-5 or 0          # => -5   or liefert den ersten truthy-Wert (oder den letzten)
+
+-5 // 3          # => -2   // rundet Richtung minus unendlich
+-7 % 3           # => 2    % folgt dem Vorzeichen des rechten Operanden
+2 ** 3 ** 2      # => 512  ** bindet von rechts: 2 ** 9`,
+        v1b: String.raw`1 < 2 < 3     # => True    verkettet: 1 < 2 and 2 < 3
+2 < 3 < 2     # => False
+
+a = [1, 2, 3, 4]
+b = a              # b zeigt auf dieselbe Liste
+b is a             # => True   dasselbe Objekt
+b = [1, 2, 3, 4]   # neue Liste mit gleichem Inhalt
+b is a             # => False  verschiedene Objekte
+b == a             # => True   gleicher Inhalt
+
+x = None
+x is None          # => True   so prüft man auf None`,
+        v1c: String.raw`"Hallo " + "Welt!"         # => 'Hallo Welt!'
+"Hallo " "Welt!"           # => 'Hallo Welt!'   nur bei Literalen
+"Hallo Welt!"[0]           # => 'H'
+"Hallo Welt!"[-1]          # => '!'
+len("Das ist ein String")  # => 18
+
+0.1 + 0.2                  # => 0.30000000000000004   Floats sind binär und ungenau
+0.1 + 0.2 == 0.3           # => False`,
+        v2a: String.raw`li = [1, 2, 4, 3]
+li[-1]            # => 3        negativ zählt von hinten
+li[1:3]           # => [2, 4]   Start inklusive, Ende exklusiv
+li[2:]            # => [4, 3]
+li[:3]            # => [1, 2, 4]
+li[::2]           # => [1, 4]
+li[::-1]          # => [3, 4, 2, 1]
+li2 = li[:]       # flache Kopie: li2 == li, aber li2 is li ist False
+
+li.pop()          # => 3, li ist [1, 2, 4]
+del li[1]         # li ist [1, 4]
+li.insert(1, 2)   # li ist [1, 2, 4]
+li.remove(4)      # li ist [1, 2]   erstes Vorkommen
+li.index(2)       # => 1
+li.extend([5, 6]) # li ist [1, 2, 5, 6]
+
+y = li            # KEINE Kopie: beide Namen, ein Objekt
+y.append(7)       # li ist jetzt auch [1, 2, 5, 6, 7]`,
+        v2b: String.raw`type((1))                  # => <class 'int'>     nur Klammern
+type((1,))                 # => <class 'tuple'>   das Komma macht das Tupel
+
+a, b, c = (1, 2, 3)        # Entpacken
+a, *b, c = (1, 2, 3, 4)    # a=1, b=[2, 3], c=4
+d, e = 4, 5
+e, d = d, e                # Tausch: d=5, e=4`,
+        v2c: String.raw`fundbuch = {"regenschirm": 3, "schal": 1}
+fundbuch.get("ausweis")           # => None   statt KeyError
+fundbuch.get("ausweis", 0)        # => 0      mit Standardwert
+fundbuch.setdefault("mütze", 2)   # fehlt: wird mit 2 angelegt
+fundbuch.setdefault("mütze", 9)   # existiert: bleibt 2
+fundbuch.update({"jacke": 1})
+del fundbuch["schal"]
+list(fundbuch.keys())             # => ['regenschirm', 'mütze', 'jacke']
+
+{"a": 1, **{"a": 2}}              # => {'a': 2}   der spätere Wert gewinnt
+{[1, 2]: "x"}                     # TypeError: Listen sind nicht hashbar`,
+        v2d: String.raw`leer = set()                # Achtung: {} wäre ein leeres Dict
+s = {1, 1, 2, 2, 3, 4}      # => {1, 2, 3, 4}   Duplikate verschwinden
+s.add(5)
+
+{1, 2, 3, 4} & {3, 4, 5}    # => {3, 4}         Schnittmenge
+{1, 2, 3, 4} | {3, 4, 5}    # => {1, 2, 3, 4, 5} Vereinigung
+{1, 2, 3, 4} - {2, 3, 5}    # => {1, 4}         Differenz
+{1, 2, 3, 4} ^ {2, 3, 5}    # => {1, 4, 5}      symmetrische Differenz
+{1, 2} <= {1, 2, 3}         # => True           Teilmenge`,
+        v3a: String.raw`raeume = ["Lesesaal", "Lernzentrum", "Kopierraum"]
+for i, raum in enumerate(raeume):   # Index und Wert zugleich
+    print(i, raum)                  # 0 Lesesaal / 1 Lernzentrum / 2 Kopierraum
+
+for raum in raeume:
+    if raum == "Keller":
+        break
+else:
+    print("Kein Keller dabei.")     # else einer Schleife: läuft, wenn kein break kam`,
+        v3b: String.raw`try:
+    raise IndexError("Das ist ein Index-Fehler")   # Fehler selbst auslösen
+except IndexError as e:
+    print("abgefangen:", e)
+except (TypeError, NameError):
+    pass                    # mehrere Exceptions gemeinsam behandeln
+else:
+    print("Alles gut!")     # nur, wenn im try KEINE Exception auftrat
+finally:
+    print("Aufräumen")      # läuft in jedem Fall`,
+        v3c: String.raw`import json
+inhalt = {"aa": 12, "bb": 21}
+
+with open("protokoll.json", "w") as datei:   # "w" überschreibt, "a" hängt an
+    datei.write(json.dumps(inhalt))          # dumps: Objekt -> JSON-Text (str)
+
+with open("protokoll.json") as datei:        # Datei wird automatisch geschlossen
+    daten = json.load(datei)                 # load: JSON-Datei -> Objekt
+print(daten["aa"])                           # 12`,
+        v3d: String.raw`schluessel = {"eins": 1, "zwei": 2}.keys()
+schluessel[0]            # TypeError: iterierbar, aber kein Indexzugriff
+
+it = iter(schluessel)    # aus dem Iterable einen Iterator machen
+next(it)                 # => 'eins'
+next(it)                 # => 'zwei'
+next(it)                 # StopIteration: erschöpft`,
+        v4a: String.raw`def gebuehr(tage, satz=0.5):   # Parameter mit Standardwert
+    return tage * satz
+
+gebuehr(4)            # => 2.0
+gebuehr(4, satz=1)    # => 4
+gebuehr(satz=1, tage=4)   # Schlüsselwort-Argumente: Reihenfolge egal
+
+def merke(x, liste=[]):   # FALLE: die Liste wird nur einmal erzeugt
+    liste.append(x)
+    return liste
+merke(1)              # => [1]
+merke(2)              # => [1, 2]   dieselbe Liste wie beim ersten Aufruf`,
+        v4b: String.raw`def varargs(*args):
+    return args
+varargs(1, 2, 3)                   # => (1, 2, 3)   ein Tupel
+
+def keyword_args(**kwargs):
+    return kwargs
+keyword_args(big="foot", loch="ness")   # => {'big': 'foot', 'loch': 'ness'}
+
+args = (1, 2)
+kwargs = {"a": 3}
+def alle(*args, **kwargs):
+    print(args, kwargs)
+alle(*args, **kwargs)              # (1, 2) {'a': 3}   beim Aufruf entpacken`,
+        v4c: String.raw`def erstelle_addierer(x):
+    def addierer(y):
+        return x + y            # merkt sich x: eine Closure
+    return addierer
+
+addiere_10 = erstelle_addierer(10)
+addiere_10(3)                            # => 13
+
+(lambda x, y: x ** 2 + y ** 2)(2, 1)     # => 5
+list(map(addiere_10, [1, 2, 3]))         # => [11, 12, 13]
+list(map(max, [1, 2, 3], [4, 2, 1]))     # => [4, 2, 3]
+list(filter(lambda x: x > 5, [3, 4, 5, 6, 7]))   # => [6, 7]
+
+[x for x in [3, 4, 5, 6, 7] if x > 5]    # => [6, 7]           List Comprehension
+{x for x in "abcddeef" if x not in "abc"}   # => {'d', 'e', 'f'}   Set Comprehension
+{x: x ** 2 for x in range(5)}            # => {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}`,
+        v4d: String.raw`import math as m          # Modulnamen abkürzen
+m.sqrt(16)                # => 4.0
+from math import *        # importiert alle Namen: nicht empfohlen
+dir(math)                 # Liste aller Namen im Modul
+
+# Liegt neben deinem Skript eine eigene Datei random.py,
+# lädt "import random" diese Datei statt des Standardmoduls.`,
+        v5a: String.raw`class Ausweis:
+    ausgeber = "UB Nordhafen"
+
+    def __init__(self, inhaber):
+        self.inhaber = inhaber
+        self._gesperrt = False     # Unterstrich: "intern", nur eine Konvention
+
+    @classmethod
+    def get_ausgeber(cls):         # bekommt die Klasse als cls
+        return cls.ausgeber
+
+    @staticmethod
+    def piepen():                  # bekommt weder self noch cls
+        return "*piep*"
+
+    @property
+    def gesperrt(self):            # Getter: k.gesperrt statt k.gesperrt()
+        return self._gesperrt
+
+    @gesperrt.setter
+    def gesperrt(self, wert):      # Setter: k.gesperrt = True
+        self._gesperrt = wert
+
+    def __str__(self):             # bestimmt, was print(k) anzeigt
+        return f"Ausweis von {self.inhaber}"
+
+k = Ausweis("Kim")
+print(k)                  # Ausweis von Kim
+Ausweis.get_ausgeber()    # => 'UB Nordhafen'
+Ausweis.piepen()          # => '*piep*'
+k.gesperrt = True         # ruft den Setter auf`,
+        v5b: String.raw`class Studierendenausweis(Ausweis):          # erbt von Ausweis
+    ausgeber = "Hochschule Nordhafen"        # überschreibt das Klassenattribut
+
+    def __init__(self, inhaber, matrikel):
+        super().__init__(inhaber)            # Initialisierer der Elternklasse
+        self.matrikel = matrikel
+
+    def piepen(self):                        # Methode überschreiben
+        return "*piep piep*"
+
+s = Studierendenausweis("Kim", 4711815)
+isinstance(s, Ausweis)            # => True
+s.get_ausgeber()                  # => 'Hochschule Nordhafen'
+
+class Bezahlkarte:
+    def bezahlen(self, betrag):
+        print(f"{betrag} Euro bezahlt")
+
+class Campuskarte(Studierendenausweis, Bezahlkarte):   # Mehrfachvererbung
+    pass
+
+[k.__name__ for k in Campuskarte.__mro__]
+# => ['Campuskarte', 'Studierendenausweis', 'Ausweis', 'Bezahlkarte', 'object']`,
+        v5c: String.raw`def doppelte_zahlen(iterable):
+    for i in iterable:
+        yield i + i          # liefert einen Wert und pausiert hier
+
+list(doppelte_zahlen([1, 2, 3]))        # => [2, 4, 6]
+
+werte = (-x for x in [1, 2, 3])        # Generator-Ausdruck: runde Klammern
+list(werte)              # => [-1, -2, -3]
+list(werte)              # => []   nach einem Durchlauf erschöpft`,
+        v5d: String.raw`from functools import wraps
+
+def log_funktion(func):
+    @wraps(func)                    # übernimmt __name__ und __doc__ von func
+    def wrapper(*args, **kwargs):
+        print("Betrete Funktion", func.__name__)
+        result = func(*args, **kwargs)
+        print("Verlasse Funktion", func.__name__)
+        return result
+    return wrapper
+
+@log_funktion                       # entspricht: suche = log_funktion(suche)
+def suche(fundbuch, begriff):
+    """Sucht einen Begriff im Fundbuch."""
+    return fundbuch.get(begriff)
+
+suche.__name__     # => 'suche'   ohne @wraps: 'wrapper'`
+      };
+
+      /* =========================================================
+         BAUSTEINE FÜR INHALTE
+         ========================================================= */
+      const task = (title, text, key) => `<div class="task"><h4>${title}</h4><p>${text}</p><details><summary>Musterlösung anzeigen</summary><pre class="py" data-k="${key}"></pre></details></div>`;
+      const selfcheck = items => `<div class="box selbst"><div class="bt">Self-Check aus dem Kurs</div><ol>${items.map(([q, a]) => `<li><p>${q}</p><details><summary>Antwort</summary><div class="ans">${a}</div></details></li>`).join("")}</ol></div>`;
+      const deep = (n, topics, body) => `<section class="deep"><h3>Vertiefung</h3><span class="tag">Freiwillig · geht über den Kursstoff hinaus · zählt nicht fürs Weiterkommen</span><details><summary>Vertiefung aufklappen: ${topics}</summary>${body}</details><div class="deepq"><p>Eigenes Quiz mit zehn Fragen zur Vertiefung. Es sperrt nichts und schaltet nichts frei, ein bestandenes Quiz wird im Notizbuch vermerkt.</p><button class="btn alt" data-vquiz="${n}">Vertiefungs-Quiz starten</button></div></section>`;
+
+      /* =========================================================
+         INHALTE
+         ========================================================= */
+      const CONTENT = {};
+
+      CONTENT[0] = `
+<div class="dochead"><div><div class="where">Prolog · Eingang Universitätsbibliothek · Mittwoch, 08:12 Uhr</div><h2>Das Drehkreuz bleibt zu</h2></div><div class="topic">Fallakte UB-4711</div></div>
+<div class="scene">
+  <p>Du stehst vor dem Eingang der Universitätsbibliothek Nordhafen, Kaffee in der einen Hand, die andere wühlt in der Jackentasche. Handy, Schlüssel, ein zerknitterter Mensabon. Kein Bibliotheksausweis.</p>
+  <p>Das Problem: Im Lesesaal liegt das letzte Exemplar von »Python für Prüflinge« für dich bereit. Die Vormerkung läuft am Freitag um 18:00 Uhr ab, die Klausur ist am Montag. Ohne Ausweis keine Ausleihe.</p>
+  <p>Was folgt, ist eine Odyssee über den Campus. Überall sitzt jemand, der dir nur hilft, wenn du zeigst, dass du den Python-Kurs wirklich verstanden hast.</p>
+</div>
+<h3>Fünf Stationen, fünf Kurswochen</h3>
+<div class="tw"><table>
+<thead><tr><th>Station</th><th>Kurswoche</th><th>Inhalte</th></tr></thead>
+<tbody>
+<tr><td>Ausleihtheke</td><td>Woche 1</td><td>Interpreter, Variablen, Datentypen, Operatoren</td></tr>
+<tr><td>Fundbüro</td><td>Woche 2</td><td>Listen, Tupel, Dictionaries, f-Strings, if/elif/else</td></tr>
+<tr><td>Hausmeisterloge</td><td>Woche 3</td><td>for, range, while, break, continue, pass</td></tr>
+<tr><td>Sekretariat</td><td>Woche 4</td><td>Funktionen, return, Geltungsbereiche, Module</td></tr>
+<tr><td>Rechenzentrum</td><td>Woche 5</td><td>Klassen, Objekte, Attribute, Methoden, self</td></tr>
+</tbody></table></div>
+<h3>So funktioniert die Ermittlung</h3>
+<ul>
+  <li><strong>Pflicht:</strong> Jede Station wiederholt den Stoff ihrer Kurswoche, mit den Übungsaufgaben aus dem Kurs (Musterlösung zum Aufklappen) und den Self-Check-Fragen samt Antworten.</li>
+  <li><strong>Verhör:</strong> Am Ende jeder Station stehen zehn Fragen, ausschließlich zum Kursstoff. Ab 90&nbsp;% sicherst du eine Spur für dein Notizbuch und bekommst den Zugangscode für die nächste Station. Danach siehst du jede falsche Antwort mit Erklärung. Fragen und Antworten werden bei jedem Versuch neu gemischt.</li>
+  <li><strong>Vertiefung:</strong> Unten an jeder Station gibt es freiwilligen Zusatzstoff, der über den Kurs hinausgeht, mit eigenem Quiz. Er sperrt nichts und schaltet nichts frei.</li>
+  <li><strong>Finale:</strong> Die sechste Station löst den Fall auf. Das Abschlussverhör hat 40 Fragen aus allen fünf Wochen und ist ab 95&nbsp;% bestanden.</li>
+</ul>
+<div class="box merk">
+  <div class="bt">So liest du die Code-Beispiele</div>
+  <p>Ein Kommentar hinter <code>print(...)</code> zeigt die Bildschirmausgabe. In der Vertiefung zeigt <code># =&gt;</code> das Ergebnis eines Ausdrucks, wie in der Python-Konsole. Zeilen, die einen Fehler auslösen, stehen zur Anschauung am Ende eines Beispiels; in einem echten Programm würde es dort abbrechen.</p>
+</div>
+<pre class="py" data-k="intro"></pre>
+<div class="quizcall"><p>Herr Brösel an der Ausleihtheke ist deine erste Anlaufstelle.</p><button class="btn" data-go="1">Zur Ausleihtheke</button></div>
+`;
+
+      CONTENT[1] = `
+<div class="dochead"><div><div class="where">Station 1 · Ausleihtheke · Mittwoch, 08:30 Uhr</div><h2>Herr Brösels Terminal</h2></div><div class="topic">Woche 1: Grundlagen</div></div>
+<div class="scene">
+  <p>Herr Brösel, seit 31 Jahren an der Ausleihtheke, schiebt die Lesebrille auf die Stirn. <span class="say">»Ausweis verloren? Kann ich nachsehen. Aber mein Terminal spricht nur noch Python, und die Kollegin, die es bedienen konnte, ist in Rente.«</span></p>
+  <p>Er dreht den Bildschirm zu dir: ein blinkender Prompt, darunter Variablen, Rechenzeichen und Wahrheitswerte. Wenn du verstehst, was da steht, findet ihr deinen Ausweis im System.</p>
+</div>
+<ul class="goals"><li>Interpreter verstehen</li><li>Variablen &amp; dynamische Typisierung</li><li>Arithmetische, Vergleichs- und logische Operatoren</li><li>Grundlegende Datentypen</li></ul>
+
+<h3>Python ist eine interpretierte Sprache</h3>
+<p>Python ist eine High-Level-Sprache. Bei kompilierten Sprachen wie C++ übersetzt ein Compiler das ganze Programm vorab in Maschinencode, erst danach läuft es. Bei Python startest du den Quellcode direkt: Der <strong>Interpreter</strong> führt ihn zur Laufzeit aus.</p>
+<ul>
+  <li><strong>Plattformunabhängig:</strong> Derselbe Code läuft überall, wo ein Interpreter installiert ist.</li>
+  <li><strong>Interaktiv:</strong> In der Python-Shell kannst du Befehle sofort ausprobieren.</li>
+  <li><strong>Fehlerdiagnose:</strong> Laufzeitfehler werden mit der betroffenen Codezeile gemeldet.</li>
+</ul>
+<div class="box extra"><div class="bt">Genauer betrachtet</div><p>Oft heißt es, Python werde »Zeile für Zeile« ausgeführt. Ganz stimmt das nicht: Der Interpreter übersetzt eine Datei zuerst komplett in Bytecode und führt diesen dann aus. Darum startet eine Datei mit einem Syntaxfehler gar nicht erst, auch wenn der Fehler erst in der letzten Zeile steht. Laufzeitfehler wie eine Division durch null zeigen sich dagegen erst, wenn die betroffene Zeile an die Reihe kommt.</p></div>
+
+<h3>Variablen und dynamische Typisierung</h3>
+<p>Variablen entstehen in Python durch <strong>Zuweisung</strong> mit <code>=</code>. Eine Deklaration mit Typangabe wie in Java gibt es nicht. Der Typ hängt am Wert, nicht an der Variablen, und wird zur Laufzeit bestimmt: Das ist <strong>dynamische Typisierung</strong>. Mit <code>type()</code> fragst du den Typ ab, besonders nützlich beim Debuggen.</p>
+<div class="tw"><table>
+<thead><tr><th>Typ</th><th>Bezeichnung</th><th>Beispiel</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td>Ganze Zahlen</td><td><code>alter = 21</code></td></tr>
+<tr><td><code>float</code></td><td>Gleitkommazahlen (mit Punkt!)</td><td><code>preis = 19.99</code></td></tr>
+<tr><td><code>str</code></td><td>Zeichenketten</td><td><code>name = "Nordhafen"</code></td></tr>
+<tr><td><code>bool</code></td><td>Wahrheitswerte</td><td><code>valid = True</code></td></tr>
+</tbody></table></div>
+<pre class="py" data-k="p1a"></pre>
+
+<h3>Namensregeln nach PEP 8</h3>
+<p>PEP 8 ist der offizielle Stilleitfaden für Python. Für Variablen gilt: <code>snake_case</code>, also Kleinbuchstaben mit Unterstrichen. Technisch Pflicht ist: Namen beginnen mit einem Buchstaben oder Unterstrich, enthalten nur Buchstaben, Ziffern und Unterstriche und sind keine reservierten Schlüsselwörter wie <code>if</code>, <code>while</code>, <code>pass</code> oder <code>True</code>. Groß- und Kleinschreibung wird unterschieden: <code>name</code> und <code>Name</code> sind zwei verschiedene Variablen.</p>
+<pre class="py" data-k="p1b"></pre>
+
+<h3>Arithmetische Operatoren</h3>
+<p>Zwei Divisionen gibt es: <code>/</code> liefert in Python 3 immer einen <code>float</code>, auch wenn die Rechnung aufgeht. <code>//</code> ist die Ganzzahldivision und schneidet den Nachkommateil ab. <code>%</code> (Modulo) liefert den Rest. Damit prüfst du Teilbarkeit: Ist der Rest 0, geht die Division auf. <code>**</code> ist die Potenz.</p>
+<pre class="py" data-k="p1c"></pre>
+
+<h3>Vergleichs- und logische Operatoren</h3>
+<p>Vergleiche (<code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>) liefern immer <code>True</code> oder <code>False</code>. Mit <code>and</code> (beide wahr), <code>or</code> (mindestens eine wahr) und <code>not</code> (umkehren) verknüpfst du Bedingungen.</p>
+<pre class="py" data-k="p1d"></pre>
+
+<div class="box merk"><div class="bt">Merksatz</div><p>Zuweisung statt Deklaration, der Typ hängt am Wert. <code>/</code> ergibt immer float, <code>//</code> schneidet ab, <code>%</code> liefert den Rest. Vergleiche liefern bool, <code>and</code>/<code>or</code>/<code>not</code> verknüpfen.</p></div>
+<div class="box falle"><div class="bt">Typische Fallen</div>
+<ul>
+  <li><code>=</code> weist zu, <code>==</code> vergleicht.</li>
+  <li><code>true</code> statt <code>True</code> ergibt einen NameError. <code>True</code>, <code>False</code> und <code>None</code> werden großgeschrieben, <code>and</code>, <code>or</code>, <code>not</code> klein.</li>
+  <li>Dezimalzahlen mit Punkt schreiben: <code>1.7</code>, nicht <code>1,7</code>. Letzteres wäre ein Tupel aus zwei Zahlen.</li>
+</ul></div>
+
+<h3>Aufgaben aus dem Kurs</h3>
+${task("Aufgabe 1 · Variablen", "Lege drei Variablen an: <code>laenge</code> (15), <code>breite</code> (10) und <code>einheit</code> (\"cm\"). Berechne die Fläche und gib sie im Format »Die Fläche beträgt 150 cm²« aus. (Im Kursblatt steht »150 cm«; eine Fläche hat aber die Einheit cm².)", "s1a")}
+${task("Aufgabe 2 · Logische Prüfung", "Gegeben sind <code>alter = 20</code> und <code>besitzt_ticket = True</code>. Erstelle eine Variable <code>zutritt</code>, die nur dann <code>True</code> ist, wenn die Person mindestens 18 ist <strong>und</strong> ein Ticket hat.", "s1b")}
+${task("Aufgabe 3 · Modulo", "Prüfe mit dem Modulo-Operator, ob 144 durch 12 teilbar ist, und gib das Ergebnis des Vergleichs direkt aus.", "s1c")}
+
+${selfcheck([
+        ["Was unterscheidet einen Interpreter von einem Compiler im Hinblick auf den Workflow?", "<p>Beim Compiler gibt es einen eigenen Übersetzungsschritt: erst das ganze Programm in eine ausführbare Datei übersetzen, dann starten. Nach jeder Änderung wird neu übersetzt. Beim Interpreter startest du den Quellcode direkt und kannst in der Shell sofort ausprobieren. Genau genommen übersetzt auch Python intern in Bytecode, das passiert aber automatisch beim Start.</p>"],
+        ["Warum führt <code>10 / 2</code> in Python 3 zu einem float und nicht zu einem int?", "<p>In Python 3 ist <code>/</code> immer die »echte« Division. Weil deren Ergebnis Nachkommastellen haben kann, ist der Typ einheitlich float, unabhängig davon, ob die Rechnung zufällig aufgeht. So hängt der Ergebnistyp nicht von den konkreten Werten ab. Wer ein ganzzahliges Ergebnis will, nimmt <code>//</code>. (In Python 2 lieferte <code>10 / 3</code> noch 3.)</p>"],
+        ["Welche Konsequenz hat das Vergessen des Häkchens bei »Add Python to PATH« unter Windows?", "<p>Die Eingabeaufforderung findet den Befehl <code>python</code> nicht und meldet etwa »wird nicht als interner oder externer Befehl erkannt«. Abhilfe: Installation erneut starten und das Häkchen setzen, den Pfad nachträglich in den Umgebungsvariablen eintragen oder den Python-Launcher <code>py</code> verwenden.</p>"]
+      ])}
+<div class="quizcall"><p>Herr Brösel will sehen, ob du sein Terminal verstehst. Zehn Fragen zu Woche 1, mindestens 90&nbsp;% richtig.</p><button class="btn" data-quiz="1">Verhör starten</button></div>
+${deep(1, "Wahrheitswerte, Identität, Strings", `
+<h4 style="margin-top:14px">Truthy, falsy und was <code>and</code>/<code>or</code> wirklich liefern</h4>
+<p>Jeder Wert hat einen Wahrheitswert. Falsy sind <code>None</code>, die Null und alle leeren Sammlungen, alles andere ist truthy. <code>and</code> und <code>or</code> geben nicht <code>True</code>/<code>False</code> zurück, sondern einen ihrer Operanden. Außerdem: Wie sich <code>//</code> und <code>%</code> bei negativen Zahlen verhalten.</p>
+<pre class="py" data-k="v1a"></pre>
+<h4>Verkettete Vergleiche, <code>is</code> und <code>None</code></h4>
+<p><code>is</code> prüft, ob zwei Namen auf <em>dasselbe Objekt</em> zeigen, <code>==</code> nur, ob die Inhalte gleich sind. Auf <code>None</code> prüft man immer mit <code>is</code>.</p>
+<pre class="py" data-k="v1b"></pre>
+<h4>Strings und Gleitkomma-Ungenauigkeit</h4>
+<pre class="py" data-k="v1c"></pre>`)}
+`;
+
+      CONTENT[2] = `
+<div class="dochead"><div><div class="where">Station 2 · Fundbüro im Hauptgebäude · Mittwoch, 10:15 Uhr</div><h2>Das digitale Fundbuch</h2></div><div class="topic">Woche 2: Datentypen &amp; Verzweigungen</div></div>
+<div class="scene">
+  <p>Das Fundbüro ist ein Raum voller Regenschirme. Frau Okafor klappt ihren Laptop auf. <span class="say">»Ich habe das Fundbuch letztes Jahr digitalisiert. Listen, Dictionaries, alles ganz modern. Nur die Suche zickt manchmal.«</span></p>
+  <p>Um mit ihr gemeinsam zu suchen, musst du Pythons Sammlungen lesen können und verstehen, wie das Programm entscheidet, was es ausgibt.</p>
+</div>
+<ul class="goals"><li>list, tuple, dict</li><li>f-Strings</li><li>if / elif / else</li><li>Einrückung als Syntax</li></ul>
+
+<h3>Listen und Tupel</h3>
+<p><strong>Listen</strong> (<code>list</code>) sind geordnet und <em>veränderlich</em>: Elemente lassen sich über einen nullbasierten Index lesen und ersetzen, mit <code>.append()</code> hängst du hinten an, <code>len()</code> liefert die Länge. <strong>Tupel</strong> (<code>tuple</code>) sind ebenfalls geordnet, aber <em>unveränderlich</em>. Man nimmt sie für Daten, die sich während der Laufzeit nicht ändern sollen, etwa Koordinaten oder feste Einstellungen.</p>
+<pre class="py" data-k="p2a"></pre>
+
+<h3>Dictionaries</h3>
+<p>Ein Dictionary (<code>dict</code>) ordnet eindeutigen <strong>Schlüsseln</strong> beliebige <strong>Werte</strong> zu. Du greifst mit eckigen Klammern und dem Schlüssel zu, statt mit einem Index. Dieselbe Schreibweise ändert einen Wert oder legt einen neuen Schlüssel an. Seit Python 3.7 behalten Dictionaries die Reihenfolge, in der die Einträge eingefügt wurden.</p>
+<p>Fragst du einen Schlüssel ab, den es nicht gibt, bricht das Programm mit einem <strong>KeyError</strong> ab. Mit <code>in</code> prüfst du vorher, ob ein Schlüssel existiert. <code>in</code> durchsucht dabei nur die Schlüssel, nicht die Werte.</p>
+<pre class="py" data-k="p2b"></pre>
+
+<h3>f-Strings</h3>
+<p>Mit einem <code>f</code> vor dem String bettest du Variablen und ganze Ausdrücke in geschweiften Klammern direkt in den Text ein.</p>
+<pre class="py" data-k="p2c"></pre>
+
+<h3>Verzweigungen mit if, elif und else</h3>
+<p>Python prüft die Bedingungen <strong>von oben nach unten</strong>. Sobald eine <code>True</code> ergibt, läuft ihr Block, und die restliche Struktur wird übersprungen. Auch wenn weiter unten eine Bedingung ebenfalls wahr wäre, kommt sie nicht mehr zum Zug. Deshalb steht die strengste Bedingung zuerst. <code>elif</code> und <code>else</code> sind optional.</p>
+<pre class="py" data-k="p2d"></pre>
+
+<h3>Einrückung und Eingaben</h3>
+<p>Welche Zeilen zu einem Block gehören, bestimmt in Python allein die <strong>Einrückung</strong>, üblich sind vier Leerzeichen. Was nicht mehr eingerückt ist, gehört nicht mehr zum <code>if</code>. <code>input()</code> liefert immer einen String, auch wenn der Nutzer eine Zahl tippt. Zum Rechnen wandelst du mit <code>int()</code> oder <code>float()</code> um.</p>
+<pre class="py" data-k="p2e"></pre>
+
+<div class="box merk"><div class="bt">Merksatz</div><p>Liste <code>[ ]</code>: geordnet, veränderlich. Tupel <code>( )</code>: geordnet, unveränderlich. Dict <code>{schlüssel: wert}</code>: Zugriff über den Schlüssel. Bei if/elif läuft nur der erste zutreffende Zweig. <code>input()</code> liefert immer str.</p></div>
+<div class="box falle"><div class="bt">Typische Fallen</div>
+<ul>
+  <li>Der Index beginnt bei 0: Das zweite Element ist <code>liste[1]</code>.</li>
+  <li><code>input() + 1</code> ergibt einen TypeError. Erst umwandeln: <code>int(input())</code>.</li>
+  <li>Bei Schlüsseln zählt jedes Zeichen: <code>"Birnen"</code>, <code>"birnen"</code> und <code>"Birnen "</code> sind drei verschiedene Schlüssel. Merk dir das für später.</li>
+</ul></div>
+
+<h3>Aufgaben aus dem Kurs</h3>
+${task("Aufgabe 1 · Listen bearbeiten", "Erstelle eine Liste <code>module</code> mit drei Kursnamen. Füge ein viertes Modul hinzu, ersetze das zweite Element durch »Informatik I« und gib die Länge der Liste aus.", "s2a")}
+${task("Aufgabe 2 · Zugriff auf Dictionaries", "Gegeben ist <code>lager = {\"Aepfel\": 10, \"Bananen\": 5, \"Birnen\": 0}</code>. Prüfe, ob Birnen vorrätig sind (Bestand &gt; 0). Wenn ja, gib den Bestand aus, sonst »Nicht vorrätig«.", "s2b")}
+${task("Aufgabe 3 · Kombinierte Logik", "Lies eine Zahl mit <code>input()</code> ein. Prüfe, ob sie positiv, negativ oder null ist und ob sie gerade oder ungerade ist (Tipp: Modulo aus Woche 1).", "s2c")}
+
+${selfcheck([
+        ["Warum ist ein <code>tuple</code> speichereffizienter als eine <code>list</code>?", "<p>Weil ein Tupel unveränderlich ist, kennt Python seine Größe von Anfang an und reserviert genau so viel Speicher wie nötig. Eine Liste muss wachsen können: Sie reserviert vorsorglich Platz für weitere <code>append()</code>-Aufrufe und braucht zusätzliche Verwaltungsdaten. Ein Tupel mit drei Zahlen belegt deshalb weniger Speicher als eine Liste mit denselben drei Zahlen.</p>"],
+        ["Was passiert, wenn in einer if-elif-Struktur zwei Bedingungen gleichzeitig wahr sind?", "<p>Nur der Block der <em>ersten</em> wahren Bedingung läuft, alle weiteren werden übersprungen. Deshalb kommt es auf die Reihenfolge an: Bei Notenstufen gehört <code>&gt;= 90</code> vor <code>&gt;= 75</code>, sonst bekäme jemand mit 95 Punkten nur »Gut«.</p>"],
+        ["Welchen Datentyp gibt <code>input()</code> zurück, und wie konvertiert man ihn in eine Ganzzahl?", "<p>Immer <code>str</code>. Umwandeln mit <code>int(input(\"Zahl: \"))</code>. Tippt der Nutzer etwas, das keine ganze Zahl ist, etwa »abc« oder »2.5«, löst <code>int()</code> einen ValueError aus.</p>"]
+      ])}
+<div class="quizcall"><p>Frau Okafor durchsucht das Fundbuch nur mit jemandem, der Collections versteht. Zehn Fragen zu Woche 2.</p><button class="btn" data-quiz="2">Verhör starten</button></div>
+${deep(2, "Slicing, Listenmethoden, Entpacken, Dictionary-Methoden, Sets", `
+<h4 style="margin-top:14px">Slicing und weitere Listenmethoden</h4>
+<p>Mit <code>liste[start:ende:schritt]</code> schneidest du Bereiche heraus, negative Indizes zählen von hinten. Wichtig: <code>y = li</code> kopiert nichts, beide Namen zeigen auf dieselbe Liste.</p>
+<pre class="py" data-k="v2a"></pre>
+<h4>Tupel mit einem Element und Entpacken</h4>
+<pre class="py" data-k="v2b"></pre>
+<h4>Dictionary-Methoden</h4>
+<p><code>get()</code> liefert bei fehlendem Schlüssel <code>None</code> oder einen Standardwert statt eines KeyErrors. Schlüssel müssen hashbar, also praktisch unveränderlich sein.</p>
+<pre class="py" data-k="v2c"></pre>
+<h4>Sets: Mengen ohne Duplikate</h4>
+<pre class="py" data-k="v2d"></pre>`)}
+`;
+
+      CONTENT[3] = `
+<div class="dochead"><div><div class="where">Station 3 · Hausmeisterloge im Keller · Mittwoch, 13:40 Uhr</div><h2>Kowalskis Schließprotokoll</h2></div><div class="topic">Woche 3: Schleifen</div></div>
+<div class="scene">
+  <p>Herr Kowalski klimpert mit einem Schlüsselbund, so groß wie ein Teller. <span class="say">»Jeder Rundgang landet in einer Liste. Hab ich mir selbst programmiert. Nur hängt sich das Ding manchmal auf, und die Tür zur Loge will einen Code.«</span></p>
+  <p>Auf dem Röhrenmonitor: Schleifen über Räume, eine while-Schleife ohne Ende und ein Protokoll von Dienstagnacht. Wenn du das Skript in Ordnung bringst, darfst du hineinschauen.</p>
+</div>
+<ul class="goals"><li>for über Sequenzen</li><li>range()</li><li>while mit Abbruchbedingung</li><li>break, continue, pass</li></ul>
+
+<h3>Wozu Schleifen?</h3>
+<p>Schleifen wiederholen einen Codeblock. Python kennt zwei Arten:</p>
+<ul>
+  <li><strong><code>for</code>-Schleifen</strong> nimmst du, wenn die Zahl der Durchläufe feststeht oder du über eine endliche Sammlung wie eine Liste läufst.</li>
+  <li><strong><code>while</code>-Schleifen</strong> nimmst du, wenn die Zahl der Wiederholungen von einer Bedingung abhängt, die sich erst zur Laufzeit klärt, etwa: »bis das richtige Passwort eingegeben wurde«.</li>
+</ul>
+
+<h3>Die for-Schleife</h3>
+<p>Die Laufvariable nimmt bei jedem Durchlauf automatisch den nächsten Wert der Sequenz an. Bei Dictionaries liefert <code>.items()</code> Schlüssel und Wert zugleich.</p>
+<pre class="py" data-k="p3a"></pre>
+
+<h3>Zahlenbereiche mit range()</h3>
+<p><code>range()</code> erzeugt eine Folge ganzer Zahlen. Die obere Grenze <code>stop</code> ist <strong>nie</strong> enthalten.</p>
+<div class="tw"><table>
+<thead><tr><th>Aufruf</th><th>Bedeutung</th><th>Beispiel</th></tr></thead>
+<tbody>
+<tr><td><code>range(stop)</code></td><td>von 0 bis stop − 1</td><td><code>range(4)</code>: 0, 1, 2, 3</td></tr>
+<tr><td><code>range(start, stop)</code></td><td>von start bis stop − 1</td><td><code>range(4, 8)</code>: 4, 5, 6, 7</td></tr>
+<tr><td><code>range(start, stop, step)</code></td><td>von start bis vor stop, in Schritten von step</td><td><code>range(0, 10, 2)</code>: 0, 2, 4, 6, 8</td></tr>
+</tbody></table></div>
+<pre class="py" data-k="p3b"></pre>
+
+<h3>Die while-Schleife</h3>
+<p>Die Schleife läuft, solange ihre Bedingung <code>True</code> ergibt. Drei Bausteine gehören dazu: eine <strong>Initialisierung</strong> vor der Schleife, eine <strong>Abbruchbedingung</strong> und eine <strong>Aktualisierung</strong> der Kontrollvariablen in der Schleife. Fehlt die Aktualisierung, läuft die Schleife endlos.</p>
+<pre class="py" data-k="p3c"></pre>
+
+<h3>Feinsteuerung mit break, continue und pass</h3>
+<ul>
+  <li><strong><code>break</code></strong> bricht die Schleife sofort ab, das Programm macht nach dem Schleifenblock weiter.</li>
+  <li><strong><code>continue</code></strong> beendet nur den aktuellen Durchlauf und springt direkt zum nächsten.</li>
+  <li><strong><code>pass</code></strong> tut nichts. Es ist ein Platzhalter, wo Python syntaktisch einen Block verlangt, du aber noch keinen Code hast.</li>
+</ul>
+<pre class="py" data-k="p3d"></pre>
+
+<div class="box merk"><div class="bt">Merksatz</div><p><code>for</code> bei bekannter Menge, <code>while</code> bei offener Bedingung. <code>range</code>: stop ist exklusiv. <code>break</code> raus, <code>continue</code> weiter zum nächsten Durchlauf, <code>pass</code> nichts tun.</p></div>
+<div class="box falle"><div class="bt">Typische Fallen</div>
+<ul>
+  <li><code>range(1, 10)</code> endet bei 9. Für 1 bis n inklusive schreibst du <code>range(1, n + 1)</code>.</li>
+  <li>Eine while-Schleife ohne Aktualisierung der Kontrollvariablen läuft endlos. Notbremse in der Konsole: Strg + C.</li>
+  <li>Der Code nach <code>continue</code> im selben Durchlauf wird übersprungen, nicht der Rest der Schleife.</li>
+</ul></div>
+
+<h3>Aufgaben aus dem Kurs</h3>
+${task("Aufgabe 1 · Aggregation", "Berechne mit einer for-Schleife die Summe aller ganzen Zahlen von 1 bis zu einer vom Nutzer eingegebenen Zahl n.", "s3a")}
+${task("Aufgabe 2 · Kleines Einmaleins", "Gib für eine vom Nutzer gewählte Zahl das kleine Einmaleins aus, in der Form <code>Zahl x Faktor = Ergebnis</code> für die Faktoren 1 bis 10.", "s3b")}
+${task("Aufgabe 3 · Validierungsschleife", "Fordere den Nutzer mit einer while-Schleife so lange zur Eingabe auf, bis das richtige Wort eingegeben wurde. Beende die Schleife bei Erfolg mit <code>break</code>. (Im Kurs heißt das Passwort anders; Kowalskis Tür will »Nordhafen2026«.)", "s3c")}
+${task("Aufgabe 4 · Filterung", "Gegeben ist <code>werte = [10, -5, 20, -1, 30]</code>. Gib nur die positiven Zahlen aus und überspringe negative Werte mit <code>continue</code>.", "s3d")}
+
+${selfcheck([
+        ["In welchen Szenarien ist eine while-Schleife einer for-Schleife vorzuziehen?", "<p>Wenn vorher nicht feststeht, wie oft wiederholt wird: Eingaben prüfen, bis sie gültig sind, auf ein Ereignis warten, ein Menü anzeigen, bis »Beenden« gewählt wird, oder rechnen, bis ein Grenzwert erreicht ist.</p>"],
+        ["Wie viele Durchläufe erzeugt <code>range(1, 10)</code>?", "<p>Neun: die Zahlen 1 bis 9. Die 10 gehört nicht dazu. Allgemein erzeugt <code>range(a, b)</code> genau b − a Werte.</p>"],
+        ["Welche Gefahr besteht bei <code>while True:</code>, und wie löst man sie?", "<p>Die Bedingung ist immer wahr, die Schleife endet also von selbst nie: eine Endlosschleife. Lösung: in der Schleife ein <code>break</code> unter einer Bedingung, die sicher irgendwann eintritt, etwa die richtige Eingabe. Wer ganz sichergehen will, begrenzt zusätzlich die Zahl der Versuche mit einem Zähler.</p>"]
+      ])}
+<div class="quizcall"><p>Herr Kowalski zeigt dir das Protokoll von Dienstagnacht, wenn sein Skript wieder läuft. Zehn Fragen zu Woche 3.</p><button class="btn" data-quiz="3">Verhör starten</button></div>
+${deep(3, "enumerate, Schleifen-else, Exceptions, Dateien, Iteratoren", `
+<h4 style="margin-top:14px">enumerate() und else bei Schleifen</h4>
+<pre class="py" data-k="v3a"></pre>
+<h4>Fehler abfangen mit try, except, else und finally</h4>
+<p><code>else</code> läuft nur, wenn im try-Block kein Fehler auftrat, <code>finally</code> läuft immer. Fange möglichst konkrete Fehlertypen ab: Ein nacktes <code>except:</code> verschluckt auch Tippfehler.</p>
+<pre class="py" data-k="v3b"></pre>
+<h4>Dateien mit with und JSON</h4>
+<pre class="py" data-k="v3c"></pre>
+<h4>Iterables und Iteratoren</h4>
+<p>Ein Iterable lässt sich durchlaufen, ein Iterator merkt sich dabei die Position und meldet mit StopIteration das Ende. Genau das macht eine for-Schleife im Hintergrund.</p>
+<pre class="py" data-k="v3d"></pre>`)}
+`;
+
+      CONTENT[4] = `
+<div class="dochead"><div><div class="where">Station 4 · Studierendensekretariat, Zimmer 0.14 · Donnerstag, 09:05 Uhr</div><h2>Das Formular ist eine Funktion</h2></div><div class="topic">Woche 4: Funktionen &amp; Module</div></div>
+<div class="scene">
+  <p>Die Wartenummer 117 blinkt. Herr Demir blickt über einen Stapel Anträge. <span class="say">»Ersatzausweis? Das Formular ist eine Funktion. Wirklich, der Werkstudent hat das so gebaut. Und wenn eine Funktion nur druckt statt zurückzugeben, landet Ihr Antrag im Nirwana.«</span></p>
+  <p>Nebenbei kann er dein Kopierkonto abfragen, das am Ausweis hängt. Vorausgesetzt, du rufst die Abfrage richtig auf.</p>
+</div>
+<ul class="goals"><li>Funktionen definieren</li><li>Parameter &amp; return</li><li>Lokal vs. global</li><li>math, random, eigene Module</li></ul>
+
+<h3>Funktionen definieren und aufrufen</h3>
+<p>Funktionen bündeln zusammengehörigen Code unter einem Namen. Das macht Programme lesbarer, erleichtert die Fehlersuche und erlaubt, Code wiederzuverwenden. Eine Funktion wird mit <code>def</code> definiert. Ihr Code läuft erst, wenn sie aufgerufen wird.</p>
+<p><strong>Parameter</strong> sind die Platzhalter in der Definition, <strong>Argumente</strong> die konkreten Werte beim Aufruf. Mit <strong><code>return</code></strong> gibt die Funktion ein Ergebnis an die aufrufende Stelle zurück.</p>
+<pre class="py" data-k="p4a"></pre>
+
+<h3>return ist nicht print</h3>
+<p><code>print()</code> zeigt einen Wert nur auf dem Bildschirm an; danach ist er weg. <code>return</code> gibt ihn zurück, sodass du ihn speichern und weiterverwenden kannst. Eine Funktion ohne <code>return</code> liefert <code>None</code>. Sobald <code>return</code> erreicht wird, endet die Funktion sofort, folgender Code läuft nicht mehr.</p>
+<pre class="py" data-k="p4b"></pre>
+
+<h3>Geltungsbereiche (Scope)</h3>
+<p><strong>Lokale Variablen</strong> entstehen innerhalb einer Funktion und existieren nur dort; nach dem Aufruf sind sie weg. <strong>Globale Variablen</strong> stehen außerhalb von Funktionen und sind im ganzen Skript lesbar. Weist du in einer Funktion einer Variablen einen Wert zu, entsteht eine neue lokale Variable, auch wenn es eine gleichnamige globale gibt. Nur mit <code>global</code> änderst du die globale. Besser: Funktionen kommunizieren über Parameter und Rückgabewerte.</p>
+<pre class="py" data-k="p4c"></pre>
+
+<h3>Die Standardbibliothek: math und random</h3>
+<p>Ein Modul ist eine Python-Datei mit Definitionen. Python bringt viele Module mit, die du mit <code>import</code> einbindest: <code>math</code> für mathematische Funktionen und Konstanten, <code>random</code> für Zufallswerte. Mit <code>from modul import name</code> holst du nur einzelne Namen und hältst den Namensraum übersichtlich.</p>
+<pre class="py" data-k="p4d"></pre>
+
+<h3>Eigene Module und <code>__main__</code></h3>
+<p>Jede eigene <code>.py</code>-Datei lässt sich als Modul importieren, der Modulname ist der Dateiname ohne Endung. Beim Import führt Python den ganzen Code der Datei aus. Damit Testcode dabei nicht mitläuft, steht er unter <code>if __name__ == "__main__":</code>. Diese Bedingung ist nur wahr, wenn die Datei direkt gestartet wird.</p>
+<pre class="py" data-k="p4e"></pre>
+
+<div class="box merk"><div class="bt">Merksatz</div><p><code>def</code> definiert, der Aufruf führt aus. <code>return</code> gibt zurück und beendet, <code>print</code> zeigt nur an. Zuweisung in einer Funktion heißt lokal. Testcode in Modulen gehört unter <code>if __name__ == "__main__":</code>.</p></div>
+<div class="box falle"><div class="bt">Typische Fallen</div>
+<ul>
+  <li>Klammern beim Aufruf vergessen: <code>begruessung</code> ohne <code>()</code> ruft nichts auf.</li>
+  <li>Eine Funktion, die nur druckt, liefert <code>None</code>. <code>ergebnis = f()</code> ist dann None.</li>
+  <li><code>random.randint(1, 6)</code> schließt <em>beide</em> Grenzen ein, anders als <code>range()</code>.</li>
+  <li>Eigene Dateien nie wie Standardmodule benennen: Eine eigene <code>random.py</code> neben deinem Skript verdeckt das echte Modul.</li>
+</ul></div>
+
+<h3>Aufgaben aus dem Kurs</h3>
+${task("Aufgabe 1 · Geometrische Funktionen", "Schreibe eine Funktion <code>kreis_eigenschaften(radius)</code>, die Flächeninhalt und Umfang eines Kreises berechnet und beide Werte zurückgibt. Nutze <code>pi</code> aus dem Modul <code>math</code>.", "s4a")}
+${task("Aufgabe 2 · Geltungsbereich-Analyse", "Was gibt der folgende Code aus, und warum führt <code>print(x)</code> in der letzten Zeile zu einem Fehler? <em>Antwort: Ausgegeben wird 100. Danach existiert x nicht mehr, denn es war eine lokale Variable der Funktion, die mit dem Ende des Aufrufs verschwindet.</em>", "s4b")}
+${task("Aufgabe 3 · Modul-Integration: Lotto", "Simuliere mit dem Modul <code>random</code> eine Lottoziehung: sechs verschiedene Zahlen zwischen 1 und 49, sortiert ausgegeben.", "s4c")}
+
+${selfcheck([
+        ["Was ist der funktionale Unterschied zwischen <code>print()</code> in einer Funktion und <code>return</code>?", "<p><code>print()</code> schreibt nur auf den Bildschirm; das Programm kann mit dem Wert nicht weiterarbeiten, die Funktion liefert <code>None</code>. <code>return</code> gibt den Wert an die aufrufende Stelle zurück: Man kann ihn speichern, weiterrechnen oder an andere Funktionen übergeben. Außerdem beendet <code>return</code> die Funktion sofort.</p>"],
+        ["Wie importiert man nur eine bestimmte Funktion aus einem Modul?", "<p>Mit <code>from math import sqrt</code>. Danach schreibst du <code>sqrt(16)</code> statt <code>math.sqrt(16)</code>. Mehrere Namen trennst du mit Komma: <code>from math import sqrt, pi</code>.</p>"],
+        ["Warum gilt die exzessive Nutzung von <code>global</code> als schlechter Stil?", "<p>Funktionen hängen dann von verstecktem Zustand ab: Ihr Ergebnis ändert sich je nachdem, was vorher irgendwo anders passiert ist. Das macht Code schwer zu lesen, zu testen und zu debuggen, und Änderungen an einer Stelle haben unerwartete Folgen an anderer. Mit Parametern und Rückgabewerten ist dagegen sichtbar, was hinein- und was herauskommt.</p>"]
+      ])}
+<div class="quizcall"><p>Herr Demir öffnet dein Kopierkonto erst, wenn du sein Formular fehlerfrei bedienst. Zehn Fragen zu Woche 4.</p><button class="btn" data-quiz="4">Verhör starten</button></div>
+${deep(4, "Standardwerte, *args/**kwargs, Lambda, Comprehensions, Importvarianten", `
+<h4 style="margin-top:14px">Standardwerte und Schlüsselwort-Argumente</h4>
+<p>Vorsicht bei veränderlichen Standardwerten wie Listen: Sie werden nur einmal erzeugt und von allen Aufrufen geteilt. Besser <code>liste=None</code> und in der Funktion eine neue Liste anlegen.</p>
+<pre class="py" data-k="v4a"></pre>
+<h4>Beliebig viele Argumente</h4>
+<p><code>*args</code> sammelt Positionsargumente in einem Tupel, <code>**kwargs</code> Schlüsselwort-Argumente in einem Dictionary.</p>
+<pre class="py" data-k="v4b"></pre>
+<h4>Funktionen als Werte, Lambda und Comprehensions</h4>
+<pre class="py" data-k="v4c"></pre>
+<h4>Weitere Importvarianten</h4>
+<pre class="py" data-k="v4d"></pre>`)}
+`;
+
+      CONTENT[5] = `
+<div class="dochead"><div><div class="where">Station 5 · Rechenzentrum, Serverraum B · Freitag, 15:20 Uhr</div><h2>Jedes Fundstück ist ein Objekt</h2></div><div class="topic">Woche 5: Objektorientierung</div></div>
+<div class="scene">
+  <p>Noch knapp drei Stunden. Dr. Ada Lindqvist, Leiterin des Rechenzentrums, dreht sich auf ihrem Stuhl zu dir. <span class="say">»Unser Fundsystem ist objektorientiert. Jedes Fundstück ist ein Objekt mit Attributen und Methoden. Wenn Sie wissen, wie man Objekte liest, finden wir Ihren Ausweis.«</span></p>
+  <p>Auf ihrem Bildschirm: eine Klasse <code>Student</code>, eine Klasse <code>Buch</code> und eine lange Liste von Fundstück-Objekten.</p>
+</div>
+<ul class="goals"><li>Von prozedural zu objektorientiert</li><li>Klassen als Baupläne</li><li>Objekte &amp; Attribute</li><li>Methoden &amp; self</li><li>Instanz- vs. Klassenattribute</li></ul>
+
+<h3>Das Paradigma der Objektorientierung</h3>
+<p>In den Wochen 1 bis 4 hast du <strong>prozedural</strong> programmiert: Daten in Variablen, getrennt davon Funktionen, die diese Daten verarbeiten. In der <strong>objektorientierten Programmierung</strong> (OOP) wird Software als Sammlung zusammenarbeitender Objekte modelliert. Ein Objekt bündelt <strong>Daten</strong> (Attribute) und <strong>Verhalten</strong> (Methoden).</p>
+<ul>
+  <li><strong>Abstraktion:</strong> Komplexe Wirklichkeit wird auf das Wesentliche reduziert. Ein Student im Programm hat Name, Matrikelnummer und Kurse, aber keine Schuhgröße.</li>
+  <li><strong>Modularität:</strong> Logik ist in eigenständige Einheiten gekapselt, das verbessert die Wartbarkeit.</li>
+  <li><strong>Wiederverwendbarkeit:</strong> Eine einmal definierte Klasse erzeugt beliebig viele Objekte.</li>
+</ul>
+
+<h3>Klassen, Konstruktor und self</h3>
+<p>Eine <strong>Klasse</strong> ist ein Bauplan, ein <strong>Objekt</strong> eine konkrete Ausprägung davon. Das Erzeugen eines Objekts heißt <strong>Instanziierung</strong>: Du rufst die Klasse auf wie eine Funktion. Dabei läuft automatisch die Methode <code>__init__</code>, der Konstruktor. Sie setzt den Anfangszustand des Objekts.</p>
+<p>Der erste Parameter jeder Methode heißt <strong><code>self</code></strong>. Er verweist auf das aktuelle Objekt. Python übergibt ihn automatisch: Beim Aufruf <code>Student("Max", "12345")</code> gibst du nur Name und Nummer an. Mit <code>self.name = name</code> wird der Wert als Attribut am Objekt gespeichert. Von außen greifst du mit der Punkt-Notation darauf zu.</p>
+<pre class="py" data-k="p5a"></pre>
+
+<h3>Methoden, Instanz- und Klassenattribute</h3>
+<p><strong>Methoden</strong> sind Funktionen innerhalb einer Klasse. Sie legen fest, was ein Objekt kann, und arbeiten über <code>self</code> mit seinen Attributen.</p>
+<ul>
+  <li><strong>Instanzattribute</strong> entstehen über <code>self.…</code> und gehören einem einzelnen Objekt, zum Beispiel der Name. Jedes Objekt hat seine eigenen.</li>
+  <li><strong>Klassenattribute</strong> stehen direkt in der Klasse und werden von allen Objekten geteilt, zum Beispiel der Name der Hochschule. Änderst du ein Klassenattribut über die Klasse, sehen das alle Objekte.</li>
+</ul>
+<pre class="py" data-k="p5b"></pre>
+
+<h3>self-Attribute, lokale Variablen und Klassen ohne __init__</h3>
+<p>Eine Variable mit <code>self.</code> davor ist ein Attribut: Sie bleibt am Objekt erhalten und ist in allen Methoden sichtbar. Eine Variable ohne <code>self.</code> ist lokal und verschwindet, sobald die Methode endet. Definierst du kein eigenes <code>__init__</code>, verwendet Python ein geerbtes Standard-<code>__init__</code>: Das Objekt lässt sich ohne Argumente erzeugen, hat aber zunächst keine eigenen Attribute.</p>
+<pre class="py" data-k="p5c"></pre>
+
+<div class="box merk"><div class="bt">Merksatz</div><p>Klasse ist Bauplan, Objekt ist Exemplar. <code>__init__</code> läuft bei der Instanziierung. <code>self</code> ist das aktuelle Objekt. <code>self.x</code> bleibt, <code>x</code> ohne self ist lokal. Klassenattribute teilen sich alle Objekte, Instanzattribute hat jedes für sich.</p></div>
+<div class="box falle"><div class="bt">Typische Fallen</div>
+<ul>
+  <li><code>self</code> in der Methodendefinition vergessen: Der Aufruf scheitert mit einem TypeError, weil Python das Objekt trotzdem übergibt.</li>
+  <li><code>self.</code> vor dem Attribut vergessen: <code>name = name</code> in <code>__init__</code> erzeugt nur eine lokale Variable.</li>
+  <li>Eine Liste als Klassenattribut wird von allen Objekten geteilt. Darum steht <code>self.kurse = []</code> im <code>__init__</code>.</li>
+</ul></div>
+
+<h3>Aufgabe aus dem Kurs</h3>
+${task("Bibliotheksverwaltung: Klasse Buch", "1. Definiere eine Klasse <code>Buch</code>. Der Konstruktor setzt <code>titel</code>, <code>autor</code> und <code>isbn</code>, dazu das Instanzattribut <code>ausgeliehen</code> (Standard: <code>False</code>) und optional ein Klassenattribut <code>verlag</code>.<br>2. Implementiere <code>ausleihen()</code> (setzt den Status auf True, meldet sich, falls das Buch schon verliehen ist), <code>zurueckgeben()</code> (setzt ihn auf False) und <code>info_anzeigen()</code> (gibt alle Details strukturiert aus).<br>3. Erzeuge zwei Bücher und simuliere einen Leihvorgang mit Statusabfrage.", "s5a")}
+
+${selfcheck([
+        ["Worin besteht der fundamentale Unterschied zwischen <code>self.variable</code> und einer Variablen ohne <code>self</code> in einer Methode?", "<p><code>self.variable</code> ist ein Attribut des Objekts: Es bleibt nach dem Methodenaufruf erhalten, ist in allen anderen Methoden sichtbar und gehört genau diesem Objekt. Eine Variable ohne <code>self</code> ist lokal: Sie existiert nur während dieses einen Methodenaufrufs und ist danach weg.</p>"],
+        ["Warum sollte man den Zustand eines Objekts nur über Methoden wie <code>ausleihen()</code> ändern statt direkt?", "<p>Eine Methode kann Regeln durchsetzen: <code>ausleihen()</code> verhindert, dass ein schon verliehenes Buch ein zweites Mal verliehen wird. Wer <code>buch.ausgeliehen = True</code> direkt setzt, umgeht diese Prüfung. Außerdem steht die Logik an einer einzigen Stelle: Soll später etwa ein Ausleihdatum mitgespeichert werden, änderst du nur die Methode. Dieses Prinzip heißt <strong>Kapselung</strong>.</p>"],
+        ["Was passiert technisch, wenn man eine Klasse ohne <code>__init__</code> definiert?", "<p>Python verwendet das <code>__init__</code>, das jede Klasse von der Basisklasse <code>object</code> erbt. Es tut nichts und nimmt keine Argumente. Das Objekt lässt sich also mit <code>Leer()</code> erzeugen, hat aber keine eigenen Attribute; <code>Leer(\"Kim\")</code> löst einen TypeError aus.</p>"]
+      ])}
+<div class="quizcall"><p>Dr. Lindqvist startet die Suche in der Objektliste nur für jemanden, der OOP versteht. Zehn Fragen zu Woche 5.</p><button class="btn" data-quiz="5">Verhör starten</button></div>
+${deep(5, "classmethod, staticmethod, property, Vererbung, Generatoren, Dekoratoren", `
+<h4 style="margin-top:14px">Besondere Methoden und Properties</h4>
+<p><code>@classmethod</code> erhält die Klasse als <code>cls</code>, <code>@staticmethod</code> erhält gar nichts automatisch. <code>@property</code> macht aus einer Methode einen Getter, den man wie ein Attribut liest. <code>__str__</code> bestimmt, was <code>print()</code> anzeigt.</p>
+<pre class="py" data-k="v5a"></pre>
+<h4>Vererbung und Mehrfachvererbung</h4>
+<p>Eine Unterklasse erbt Attribute und Methoden ihrer Elternklasse und kann sie überschreiben. <code>super()</code> ruft die Elternklasse auf. Bei Mehrfachvererbung bestimmt die Method Resolution Order (<code>__mro__</code>), wo Python zuerst sucht.</p>
+<pre class="py" data-k="v5b"></pre>
+<h4>Generatoren</h4>
+<pre class="py" data-k="v5c"></pre>
+<h4>Dekoratoren</h4>
+<p>Ein Dekorator nimmt eine Funktion entgegen und gibt eine erweiterte Fassung zurück. <code>@deko</code> über einer Definition ist Kurzschrift für <code>f = deko(f)</code>.</p>
+<pre class="py" data-k="v5d"></pre>`)}
+`;
+
+      CONTENT[6] = `
+<div class="dochead"><div><div class="where">Station 6 · Fundbüro, Fach 12, dann Lesesaal · Freitag, 17:41 Uhr</div><h2>Die Auflösung</h2></div><div class="topic">Fall gelöst</div></div>
+<div class="scene">
+  <p>Frau Okafor zieht die Schublade von Fach 12 auf. Zwischen einem einzelnen Handschuh und einem USB-Stick liegt eine Karte mit blauem Kopf und gelbem Streifen. Kim Reuter, Ausweis-Nr. 4711 0815.</p>
+  <p>Um 17:52 Uhr piept das Drehkreuz. Im Lesesaal tippt die Bibliothekarin eine einzige Zeile, und um 17:56 Uhr hältst du »Python für Prüflinge« in der Hand. Vier Minuten vor Ablauf der Vormerkung.</p>
+</div>
+<pre class="py" data-k="f3"></pre>
+<p>Die Klasse <code>Buch</code> kennst du aus der Kursaufgabe in Woche 5. Ein zweiter Aufruf von <code>ausleihen()</code> würde jetzt »bereits verliehen« melden. Genau dafür ändert man den Zustand über Methoden.</p>
+
+<h3>Die Kette der Beweise</h3>
+<p>Einen Dieb hat es nie gegeben. Du hast die Karte am Dienstagabend selbst im Kopierer vergessen, als du um 22:44 Uhr Altklausuren kopiert hast. Jede Station hat ein Glied der Kette geliefert:</p>
+<div class="tw"><table>
+<thead><tr><th>Station</th><th>Beweis</th><th>Python dahinter</th></tr></thead>
+<tbody>
+<tr><td>Ausleihtheke</td><td>Ausweis aktiv, letzter Scan Di 21:58 im Lernzentrum</td><td>Vergleiche und logische Operatoren</td></tr>
+<tr><td>Fundbüro</td><td>Suche meldet »Nicht gefunden«, aber eine Fundkiste kam aus dem Lernzentrum</td><td>Dictionaries und if/else</td></tr>
+<tr><td>Hausmeisterloge</td><td>Di 22:51: Karte im Kopierer 3 gefunden, in die Kiste gelegt</td><td>for-Schleife mit break</td></tr>
+<tr><td>Sekretariat</td><td>Di 22:44: 42 Kopien mit deinem Ausweis</td><td>Funktion mit Rückgabewert</td></tr>
+<tr><td>Rechenzentrum</td><td>Fundstück-Objekt mit <code>"bibliotheksausweis "</code>, Fach 12</td><td>Objekte und Attribute</td></tr>
+</tbody></table></div>
+
+<h3>Der eigentliche Täter: ein einziges Zeichen</h3>
+<p>Der Nachtdienst hat den Fund klein geschrieben und versehentlich ein Leerzeichen angehängt. Frau Okafor hat korrekt nach »Bibliotheksausweis« gesucht. Für Python sind das zwei verschiedene Strings, der Vergleich mit <code>==</code> ergibt <code>False</code>.</p>
+<pre class="py" data-k="f1"></pre>
+<div class="box extra"><div class="bt">Ausblick über den Kurs hinaus</div><p>Strings haben eigene Methoden. <code>strip()</code> entfernt Leerzeichen am Rand, <code>lower()</code> macht alles klein. Wer Texte aus Eingaben vergleicht, sollte beide Seiten so vereinheitlichen:</p></div>
+<pre class="py" data-k="f2"></pre>
+
+<h3>Spickzettel: Woche 1 bis 5</h3>
+<div class="tw"><table>
+<thead><tr><th>Woche</th><th>Das musst du sicher können</th></tr></thead>
+<tbody>
+<tr><td>1 Grundlagen</td><td>Interpreter, Zuweisung, <code>type()</code>, snake_case; <code>/</code> float, <code>//</code> abschneiden, <code>%</code> Rest, <code>**</code> Potenz; <code>and</code>, <code>or</code>, <code>not</code></td></tr>
+<tr><td>2 Datentypen</td><td>Liste veränderlich, Tupel nicht; Index ab 0; <code>dict[schlüssel]</code>, KeyError; f-Strings; nur der erste wahre if/elif-Zweig läuft; <code>input()</code> liefert str</td></tr>
+<tr><td>3 Schleifen</td><td><code>for</code> über Listen und <code>.items()</code>; <code>range</code> mit exklusivem stop; while mit Initialisierung, Bedingung, Aktualisierung; <code>break</code>, <code>continue</code>, <code>pass</code></td></tr>
+<tr><td>4 Funktionen</td><td><code>def</code>, Parameter, <code>return</code> beendet und gibt zurück, ohne return <code>None</code>; lokal vs. global; <code>import math</code>, <code>random.randint</code>, <code>from … import …</code>; <code>__main__</code></td></tr>
+<tr><td>5 OOP</td><td>Klasse vs. Objekt; <code>__init__</code>; <code>self</code>; Instanz- vs. Klassenattribut; Methoden; Zustand über Methoden ändern</td></tr>
+</tbody></table></div>
+
+<div class="box selbst"><div class="bt">Abschließende Übungen</div>
+<ol>
+  <li>Schreibe eine Klasse <code>Fundbuch</code> mit einer Liste von Fundstücken und den Methoden <code>eintragen(bezeichnung, fach)</code> und <code>suchen(bezeichnung)</code>. <code>suchen()</code> gibt das Fach zurück oder <code>None</code>.</li>
+  <li>Ergänze <code>Buch</code> um ein Klassenattribut <code>anzahl_buecher</code>, das bei jeder Instanziierung um eins steigt.</li>
+  <li>Schreibe eine Funktion, die aus einer Liste von Buch-Objekten nur die verfügbaren zurückgibt (for-Schleife, <code>continue</code>).</li>
+  <li>Simuliere mit <code>random</code> 100 Ausleihvorgänge und zähle in einem Dictionary, welches Buch wie oft ausgeliehen wurde.</li>
+</ol></div>
+<div class="quizcall"><p>Das Abschlussverhör: 40 Fragen ausschließlich zum Kursstoff der Wochen 1 bis 5, jedes Mal neu gemischt. Für den endgültigen Fallabschluss brauchst du mindestens 95&nbsp;%.</p><button class="btn" data-quiz="6">Abschlussverhör starten</button></div>
+`;
+
+      /* =========================================================
+         QUIZFRAGEN (erste Option ist jeweils die richtige)
+         QUIZ: Pflicht, nur Kursstoff · VQUIZ: Vertiefung, freiwillig
+         ========================================================= */
+      const QUIZ = {
+        1: [
+          { q: "Was gibt dieser Code aus?", c: "print(type(19.99))", o: ["<class 'float'>", "<class 'int'>", "<class 'str'>", "<class 'decimal'>"], e: "Zahlen mit Dezimalpunkt sind Gleitkommazahlen, also float." },
+          { q: "Was gibt dieser Code aus?", c: "print(10 / 2)", o: ["5.0", "5", "'5'", "Einen TypeError"], e: "`/` liefert in Python 3 immer einen float, auch wenn die Division aufgeht." },
+          { q: "Was gibt dieser Code aus?", c: "print(10 // 3)", o: ["3", "3.33", "4", "1"], e: "`//` ist die Ganzzahldivision: Der Nachkommateil fällt weg." },
+          { q: "Was gibt dieser Code aus?", c: "print(10 % 3)", o: ["1", "3", "3.33", "0"], e: "`%` liefert den Rest: 10 = 3 · 3 + 1." },
+          { q: "Was gibt dieser Code aus?", c: "print(10 ** 3)", o: ["1000", "30", "13", "103"], e: "`**` ist die Potenz: 10 hoch 3 = 1000." },
+          { q: "Welcher Variablenname ist erlaubt und entspricht PEP 8?", o: ["kurs_name", "2kurs", "pass", "kurs-name"], e: "Namen dürfen nicht mit einer Ziffer beginnen, keine Bindestriche enthalten und keine Schlüsselwörter sein. PEP 8 empfiehlt snake_case." },
+          { q: "Welchen Wert hat `zutritt`?", c: "alter = 20\nbesitzt_ticket = False\nzutritt = alter >= 18 and besitzt_ticket", o: ["False", "True", "20", "None"], e: "`and` ist nur wahr, wenn beide Bedingungen wahr sind. Das Ticket fehlt." },
+          { q: "Was gibt dieser Code aus?", c: "print(144 % 12 == 0)", o: ["True", "False", "0", "12"], e: "144 geteilt durch 12 geht ohne Rest auf, der Rest ist 0, der Vergleich also wahr." },
+          { q: "Was gibt dieser Code aus?", c: "wert = 5\nwert = \"fünf\"\nprint(type(wert))", o: ["<class 'str'>", "<class 'int'>", "Einen TypeError", "<class 'int'> und <class 'str'>"], e: "Dynamische Typisierung: Der Typ hängt am aktuellen Wert, eine Variable kann später einen Wert anderen Typs bekommen." },
+          { q: "Was trifft auf Python als interpretierte Sprache zu?", o: ["Du startest den Quellcode direkt, ein eigener Übersetzungsschritt durch dich entfällt", "Vor jedem Start musst du das Programm mit einem Compiler in eine .exe übersetzen", "Python-Code läuft nur auf dem Betriebssystem, auf dem er geschrieben wurde", "Fehler werden grundsätzlich erst nach dem Programmende gemeldet"], e: "Der Interpreter führt den Quellcode zur Laufzeit aus. Deshalb ist Python plattformunabhängig und interaktiv in der Shell nutzbar." }
+        ],
+        2: [
+          { q: "Was gibt dieser Code aus?", c: "primzahlen = [2, 3, 5, 7]\nprimzahlen.append(11)\nprimzahlen[0] = 1\nprint(primzahlen)", o: ["[1, 3, 5, 7, 11]", "[2, 3, 5, 7, 11]", "[1, 2, 3, 5, 7, 11]", "[11, 3, 5, 7]"], e: "`append()` hängt hinten an, `[0] = 1` ersetzt das erste Element. Listen sind veränderlich." },
+          { q: "Was passiert in der zweiten Zeile?", c: "koordinaten = (49.48, 8.46)\nkoordinaten[0] = 50.0", o: ["Ein TypeError, weil Tupel unveränderlich sind", "Der erste Wert wird zu 50.0", "Es wird ein neues Element angehängt", "Ein IndexError"], e: "Tupel lassen sich nach dem Erzeugen nicht mehr ändern." },
+          { q: "Was gibt dieser Code aus?", c: "module = [\"Mathe\", \"BWL\", \"Recht\"]\nprint(module[1])", o: ["BWL", "Mathe", "Recht", "Einen IndexError"], e: "Der Index beginnt bei 0. Index 1 ist das zweite Element." },
+          { q: "Was gibt dieser Code aus?", c: "studierender = {\"name\": \"Mustermann\", \"matrikelnummer\": 123456}\nprint(studierender[\"matrikelnummer\"])", o: ["123456", "matrikelnummer", "1", "Einen KeyError"], e: "Bei Dictionaries greifst du mit dem Schlüssel zu und bekommst den zugehörigen Wert." },
+          { q: "Was passiert in der zweiten Zeile?", c: "lager = {\"Aepfel\": 10, \"Bananen\": 5}\nprint(lager[\"Birnen\"])", o: ["Ein KeyError, weil der Schlüssel fehlt", "Es wird 0 ausgegeben", "Es wird None ausgegeben", "Der Schlüssel wird mit 0 angelegt"], e: "Ein Zugriff mit eckigen Klammern auf einen fehlenden Schlüssel bricht mit KeyError ab. Vorher mit `in` prüfen." },
+          { q: "Was gibt dieser Code aus?", c: "punkte = 95\nif punkte >= 50:\n    print(\"Bestanden\")\nelif punkte >= 90:\n    print(\"Exzellent\")", o: ["Bestanden", "Exzellent", "Bestanden und Exzellent", "Nichts"], e: "Nur der erste zutreffende Zweig läuft. Hier steht die lockerere Bedingung zuerst: ein Reihenfolgefehler." },
+          { q: "Der Nutzer tippt bei `eingabe = input(\"Zahl: \")` die Zahl 7. Welchen Typ hat `eingabe`?", o: ["str", "int", "float", "bool"], e: "`input()` liefert immer einen String, egal was getippt wird." },
+          { q: "Wie liest du eine Eingabe direkt als Ganzzahl ein?", o: ["zahl = int(input(\"Zahl: \"))", "zahl = input(int(\"Zahl: \"))", "zahl = input(\"Zahl: \", int)", "zahl = int(\"Zahl: \")"], e: "Erst liefert `input()` den String, dann wandelt `int()` ihn um." },
+          { q: "Was gibt dieser Code aus?", c: "name = \"Kim\"\nanzahl = 3\nprint(f\"{name} hat {anzahl * 2} Bücher\")", o: ["Kim hat 6 Bücher", "Kim hat 3 * 2 Bücher", "{name} hat {anzahl * 2} Bücher", "Kim hat 33 Bücher"], e: "In f-Strings werden Ausdrücke in geschweiften Klammern ausgewertet." },
+          { q: "Was gibt dieser Code aus?", c: "bestand = 0\nif bestand > 0:\n    print(\"vorrätig\")\nprint(\"Ende\")", o: ["Nur Ende", "vorrätig und Ende", "Nur vorrätig", "Nichts"], e: "Die Bedingung ist falsch. Die letzte Zeile ist nicht eingerückt, gehört also nicht zum if und läuft immer." }
+        ],
+        3: [
+          { q: "Welche Zahlen gibt diese Schleife aus?", c: "for i in range(0, 10, 2):\n    print(i)", o: ["0 2 4 6 8", "0 2 4 6 8 10", "2 4 6 8 10", "0 1 2 … 9"], e: "Start 0, Schrittweite 2, die 10 selbst ist ausgeschlossen." },
+          { q: "Wie viele Durchläufe erzeugt `range(1, 10)`?", o: ["9", "10", "11", "1"], e: "Die Zahlen 1 bis 9. Die obere Grenze gehört nie dazu." },
+          { q: "Was ist die letzte Ausgabe?", c: "grenzwert = 3\nzaehler = 0\nwhile zaehler < grenzwert:\n    print(f\"Durchlauf Nummer: {zaehler}\")\n    zaehler += 1", o: ["Durchlauf Nummer: 2", "Durchlauf Nummer: 3", "Durchlauf Nummer: 1", "Die Schleife endet nie"], e: "Bei zaehler = 3 ist die Bedingung falsch. Ausgegeben werden 0, 1 und 2." },
+          { q: "Was gibt dieser Code aus?", c: "werte = [10, -5, 20, -1, 30]\nfor w in werte:\n    if w < 0:\n        continue\n    print(w)", o: ["10 20 30", "10", "-5 -1", "10 -5 20 -1 30"], e: "`continue` überspringt nur den aktuellen Durchlauf, die Schleife läuft danach weiter." },
+          { q: "Was gibt dieser Code aus?", c: "for z in [3, 8, 12, 5]:\n    if z > 10:\n        break\n    print(z)", o: ["3 8", "3 8 5", "3 8 12", "12"], e: "Bei 12 bricht `break` die ganze Schleife ab. Die 5 wird nie erreicht." },
+          { q: "Was bewirkt `pass` in einem Schleifenrumpf?", o: ["Nichts: Es ist ein Platzhalter für noch fehlenden Code", "Es überspringt den aktuellen Durchlauf", "Es beendet die Schleife", "Es wiederholt den Durchlauf"], e: "`pass` tut nichts. Es steht dort, wo Python syntaktisch einen Block verlangt." },
+          { q: "Was gibt diese Schleife aus?", c: "studierende = {\"ID01\": \"Anna\", \"ID02\": \"Bernd\"}\nfor key, value in studierende.items():\n    print(key)", o: ["ID01 ID02", "Anna Bernd", "ID01 Anna ID02 Bernd", "Einen Fehler"], e: "`.items()` liefert Paare aus Schlüssel und Wert. Ausgegeben wird nur der Schlüssel." },
+          { q: "Der Nutzer soll so lange ein Passwort eingeben, bis es stimmt. Welche Schleife passt?", o: ["while, weil die Zahl der Versuche vorher unbekannt ist", "for mit range(3)", "for über die Buchstaben des Passworts", "Gar keine, ein if reicht"], e: "Die Zahl der Wiederholungen hängt von einer Bedingung ab, die sich erst zur Laufzeit klärt." },
+          { q: "Was passiert hier?", c: "zaehler = 0\nwhile zaehler < 3:\n    print(zaehler)", o: ["Endlosschleife: Es wird immer wieder 0 ausgegeben", "0 1 2", "0 1 2 3", "Gar nichts"], e: "Die Aktualisierung fehlt: zaehler bleibt 0, die Bedingung bleibt wahr." },
+          { q: "Was gibt dieser Code aus?", c: "summe = 0\nfor i in range(1, 5):\n    summe += i\nprint(summe)", o: ["10", "15", "4", "5"], e: "range(1, 5) liefert 1, 2, 3, 4. Deren Summe ist 10." }
+        ],
+        4: [
+          { q: "Welchen Wert hat `ergebnis`?", c: "def berechne_produkt(a, b):\n    return a * b\n\nergebnis = berechne_produkt(7, 6)", o: ["42", "13", "76", "None"], e: "Die Funktion gibt 7 · 6 zurück." },
+          { q: "Was gibt dieser Code aus?", c: "def zeige():\n    print(5)\n\nx = zeige()\nprint(x)", o: ["5 und danach None", "5 und danach 5", "Nur None", "Nur 5"], e: "`zeige()` druckt 5, gibt aber nichts zurück. x ist deshalb None." },
+          { q: "Was liefert der Aufruf `pruefe(3)`?", c: "def pruefe(n):\n    if n > 0:\n        return \"positiv\"\n    return \"nicht positiv\"\n    print(\"fertig\")", o: ["'positiv', und \"fertig\" wird nie ausgegeben", "'positiv' und danach die Ausgabe fertig", "'nicht positiv'", "None"], e: "`return` beendet die Funktion sofort. Code danach läuft nie." },
+          { q: "Was passiert in der letzten Zeile?", c: "def scope_test():\n    x = 100\n\nscope_test()\nprint(x)", o: ["Ein NameError, weil x nur lokal existierte", "Es wird 100 ausgegeben", "Es wird None ausgegeben", "Es wird 0 ausgegeben"], e: "x war eine lokale Variable der Funktion und ist nach dem Aufruf verschwunden." },
+          { q: "Was gibt dieser Code aus?", c: "gebuehr = 15\n\ndef zeige():\n    print(gebuehr)\n\nzeige()", o: ["15", "Einen NameError", "None", "0"], e: "Globale Variablen darf eine Funktion lesen." },
+          { q: "Was gibt dieser Code aus?", c: "gebuehr = 15\n\ndef setze():\n    gebuehr = 20\n\nsetze()\nprint(gebuehr)", o: ["15", "20", "None", "Einen NameError"], e: "Die Zuweisung erzeugt eine neue lokale Variable. Die globale bleibt 15, solange nicht `global` dasteht." },
+          { q: "Was gibt dieser Code aus?", c: "import math\nprint(math.sqrt(16))", o: ["4.0", "4", "16", "256"], e: "`math.sqrt()` liefert einen float." },
+          { q: "Welche Werte kann `random.randint(1, 6)` liefern?", o: ["1, 2, 3, 4, 5 oder 6", "1 bis 5", "0 bis 6", "Beliebige Kommazahlen zwischen 1 und 6"], e: "Bei `randint` sind beide Grenzen eingeschlossen, anders als bei `range()`." },
+          { q: "Welche Zeile zieht sechs verschiedene Lottozahlen von 1 bis 49?", o: ["random.sample(range(1, 50), 6)", "random.sample(range(1, 49), 6)", "[random.randint(1, 49) for _ in range(6)] reicht immer", "random.choice(range(1, 50))"], e: "`sample()` zieht ohne Zurücklegen, also keine Doppelten. `range(1, 50)` reicht bis 49. Sechsmal `randint` kann Doppelte liefern." },
+          { q: "`programm.py` enthält `import hilfsfunktionen`. Was passiert mit dem Block unter `if __name__ == \"__main__\":` in hilfsfunktionen.py?", o: ["Er läuft nicht, weil die Datei importiert und nicht direkt gestartet wird", "Er läuft bei jedem Import", "Er läuft zweimal", "Er löst einen ImportError aus"], e: "Beim Import ist `__name__` der Modulname, nicht \"__main__\"." }
+        ],
+        5: [
+          { q: "Was beschreibt das Verhältnis von Klasse und Objekt am besten?", o: ["Die Klasse ist der Bauplan, das Objekt eine konkrete Ausprägung davon", "Klasse und Objekt sind dasselbe", "Ein Objekt ist ein Bauplan für mehrere Klassen", "Eine Klasse ist eine Variable, die ein Objekt speichert"], e: "Aus einem Bauplan (Klasse) lassen sich beliebig viele Objekte erzeugen." },
+          { q: "Wann wird `__init__` aufgerufen?", o: ["Automatisch beim Erzeugen eines Objekts", "Nur, wenn man es ausdrücklich aufruft", "Beim Löschen eines Objekts", "Beim Import der Datei"], e: "`Student(\"Max\", \"123\")` löst automatisch `__init__` aus." },
+          { q: "Wofür steht `self`?", o: ["Für das aktuelle Objekt, auf dem gearbeitet wird", "Für die Klasse selbst", "Für das Modul", "Für den Rückgabewert einer Methode"], e: "Python übergibt das Objekt automatisch als ersten Parameter." },
+          { q: "Was gibt dieser Code aus?", c: "class Student:\n    universitaet = \"Uni Nordhafen\"\n    def __init__(self, name):\n        self.name = name\n\ns1 = Student(\"Anna\")\ns2 = Student(\"Bernd\")\nStudent.universitaet = \"TU Nordhafen\"\nprint(s1.universitaet, s2.name)", o: ["TU Nordhafen Bernd", "Uni Nordhafen Bernd", "TU Nordhafen Anna", "Einen AttributeError"], e: "Klassenattribute werden von allen Objekten geteilt. Die Änderung über die Klasse sehen auch bestehende Objekte." },
+          { q: "Was ist die letzte Ausgabe?", c: "class Student:\n    def __init__(self, name):\n        self.name = name\n        self.kurse = []\n    def kurs_einschreiben(self, kursname):\n        if kursname not in self.kurse:\n            self.kurse.append(kursname)\n\ns = Student(\"Anna\")\ns.kurs_einschreiben(\"Mathe\")\ns.kurs_einschreiben(\"Mathe\")\nprint(len(s.kurse))", o: ["1", "2", "0", "Einen TypeError"], e: "Die Methode prüft, ob der Kurs schon in der Liste steht, und trägt ihn nur einmal ein." },
+          { q: "Was gibt dieser Code aus?", c: "class Student:\n    def __init__(self, name):\n        self.name = name\n        self.kurse = []\n\nanna = Student(\"Anna\")\nbernd = Student(\"Bernd\")\nanna.kurse.append(\"VWL\")\nprint(bernd.kurse)", o: ["[]", "['VWL']", "None", "Einen AttributeError"], e: "`self.kurse = []` steht im `__init__`: Jedes Objekt bekommt seine eigene Liste." },
+          { q: "Was passiert beim Aufruf in der letzten Zeile?", c: "class Student:\n    def __init__(self, name):\n        self.name = name\n    def zeige_info():\n        print(\"Info\")\n\ns = Student(\"Anna\")\ns.zeige_info()", o: ["Ein TypeError, weil zeige_info kein self entgegennimmt", "Es wird Info ausgegeben", "Es wird None ausgegeben", "Ein NameError"], e: "Python übergibt das Objekt immer als erstes Argument. Ohne `self` in der Definition passt das nicht." },
+          { q: "Was gibt dieser Code aus?", c: "class Zaehler:\n    def __init__(self):\n        self.stand = 0\n    def erhoehen(self):\n        neu = self.stand + 1\n\nz = Zaehler()\nz.erhoehen()\nprint(z.stand)", o: ["0", "1", "None", "Einen NameError"], e: "`neu` ist eine lokale Variable der Methode. Das Attribut `self.stand` wird nicht verändert." },
+          { q: "Warum ändert man den Ausleihstatus eines Buchs besser mit `buch.ausleihen()` als mit `buch.ausgeliehen = True`?", o: ["Die Methode kann Regeln prüfen, etwa ob das Buch schon verliehen ist", "Direkter Zugriff auf Attribute ist in Python verboten", "Methoden laufen schneller als Zuweisungen", "Weil Attribute nur im __init__ geändert werden dürfen"], e: "Kapselung: Die Methode hält den Zustand konsistent, und die Logik steht an einer einzigen Stelle." },
+          { q: "Was gibt der zweite Aufruf von `ausleihen()` aus?", c: "class Buch:\n    def __init__(self, titel):\n        self.titel = titel\n        self.ausgeliehen = False\n    def ausleihen(self):\n        if self.ausgeliehen:\n            print(\"Bereits verliehen.\")\n        else:\n            self.ausgeliehen = True\n            print(\"Ausgeliehen.\")\n\nb = Buch(\"Python für Prüflinge\")\nb.ausleihen()\nb.ausleihen()", o: ["Bereits verliehen.", "Ausgeliehen.", "Nichts", "Einen AttributeError"], e: "Nach dem ersten Aufruf ist `ausgeliehen` True, also greift beim zweiten Aufruf der if-Zweig." }
+        ]
+      };
+      const FINALE_EXTRA = [
+        { q: "Was gibt dieser Code aus?", c: "print(type(10 / 2))", o: ["<class 'float'>", "<class 'int'>", "<class 'str'>", "5.0"], e: "`/` ergibt immer einen float. `type()` zeigt die Klasse." },
+        { q: "Was gibt dieser Code aus?", c: "zahl = -4\nif zahl > 0:\n    print(\"positiv\")\nelif zahl < 0:\n    print(\"negativ\")\nelse:\n    print(\"Null\")\nif zahl % 2 == 0:\n    print(\"gerade\")\nelse:\n    print(\"ungerade\")", o: ["negativ, dann gerade", "negativ, dann ungerade", "positiv, dann gerade", "Nur negativ"], e: "Zwei unabhängige if-Strukturen: -4 ist negativ, und -4 % 2 ergibt 0." },
+        { q: "Was ist die letzte Ausgabe?", c: "zahl = 7\nfor faktor in range(1, 4):\n    print(f\"{zahl} x {faktor} = {zahl * faktor}\")", o: ["7 x 3 = 21", "7 x 4 = 28", "7 x 10 = 70", "7 x 1 = 7"], e: "range(1, 4) liefert 1, 2, 3. Die 4 ist ausgeschlossen." },
+        { q: "Was gibt dieser Code aus?", c: "eingaben = [\"abc\", \"Nordhafen2026\", \"xyz\"]\nfor e in eingaben:\n    if e == \"Nordhafen2026\":\n        print(\"Zugang\")\n        break\n    print(\"Falsch\")", o: ["Falsch, dann Zugang", "Falsch, Zugang, Falsch", "Nur Zugang", "Falsch, Falsch, Zugang"], e: "Beim zweiten Element wird Zugang ausgegeben und die Schleife mit break verlassen. xyz wird nie geprüft." },
+        { q: "Eine Funktion endet mit `return flaeche, umfang`. Was gibt sie zurück?", o: ["Ein Tupel mit beiden Werten", "Nur flaeche", "Nur umfang", "Einen SyntaxError"], e: "Mehrere durch Komma getrennte Rückgabewerte werden als Tupel zurückgegeben, z. B. `f, u = kreis_eigenschaften(3)`." },
+        { q: "Wie importierst du nur die Funktion `sqrt` aus dem Modul `math`?", o: ["from math import sqrt", "import sqrt from math", "import math.sqrt as only", "math import sqrt"], e: "`from modul import name` holt einzelne Namen und hält den Namensraum übersichtlich." },
+        { q: "Was gibt dieser Code aus?", c: "lager = {\"Birnen\": 0}\nlager[\"Birnen\"] = 5\nlager[\"Kiwis\"] = 2\nprint(len(lager))", o: ["2", "3", "7", "1"], e: "Die erste Zuweisung ändert einen bestehenden Schlüssel, die zweite legt einen neuen an. Zwei Schlüssel." },
+        { q: "Was gibt dieser Code aus?", c: "module = [\"A\", \"B\", \"C\"]\nmodule.append(\"D\")\nmodule[1] = \"Informatik I\"\nprint(len(module), module[1])", o: ["4 Informatik I", "3 Informatik I", "4 B", "4 A"], e: "Nach `append` hat die Liste 4 Elemente. Index 1 ist das zweite Element, und das wurde ersetzt." },
+        { q: "Was gibt dieser Code aus?", c: "versuche = 0\nwhile True:\n    versuche += 1\n    if versuche == 3:\n        break\nprint(versuche)", o: ["3", "2", "4", "Die Schleife endet nie"], e: "`while True` läuft, bis `break` greift, und das passiert beim dritten Durchlauf." },
+        { q: "Was gibt dieser Code aus?", c: "class Leer:\n    pass\n\nobjekt = Leer()\nprint(type(objekt) == Leer)", o: ["True", "False", "Einen TypeError, weil __init__ fehlt", "None"], e: "Ohne eigenes `__init__` nutzt Python das geerbte Standard-`__init__`. Das Objekt wird normal erzeugt." }
+      ];
+      const VQUIZ = {
+        1: [
+          { q: "Was gibt dieser Code aus?", c: "print(0 and 2, -5 or 0)", o: ["0 -5", "False True", "2 0", "False -5"], e: "`and` liefert den ersten falsy-Wert (0), `or` den ersten truthy-Wert (-5)." },
+          { q: "Welcher dieser Werte ist truthy, ergibt also `bool(wert) == True`?", o: ["[0]", "0", "\"\"", "None"], e: "Eine Liste mit einem Element ist nicht leer und damit truthy, auch wenn das Element 0 ist." },
+          { q: "Was ergibt dieser Ausdruck?", c: "True + True * 3", o: ["4", "6", "True", "Einen TypeError"], e: "True verhält sich beim Rechnen wie 1: 1 + 1 · 3 = 4." },
+          { q: "Was gibt dieser Code aus?", c: "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)", o: ["True False", "True True", "False False", "False True"], e: "`==` vergleicht den Inhalt, `is` die Identität." },
+          { q: "Was ergibt dieser Ausdruck?", c: "len(\"Bib\" \"liothek\")", o: ["10", "2", "9", "Einen SyntaxError"], e: "Nebeneinanderstehende String-Literale werden automatisch verkettet. »Bibliothek« hat 10 Zeichen." },
+          { q: "Wie prüfst du korrekt, ob `x` den Wert None hat?", o: ["x is None", "x == \"None\"", "x = None", "None in x"], e: "Es gibt genau ein None-Objekt, deshalb prüft man mit `is`." },
+          { q: "Was gibt dieser Code aus?", c: "print(2 < 3 < 2)", o: ["False", "True", "Einen SyntaxError", "2"], e: "Verkettet bedeutet das `2 < 3 and 3 < 2`." },
+          { q: "Was gibt dieser Code aus?", c: "print(0.1 + 0.2 == 0.3)", o: ["False", "True", "Einen TypeError", "0.3"], e: "Floats sind binär gespeichert: 0.1 + 0.2 ergibt 0.30000000000000004." },
+          { q: "Was passiert beim Start einer Datei mit genau diesem Inhalt?", c: "print(\"Start\")\nprint(\"Ende\"", o: ["Nichts wird ausgegeben, Python meldet sofort einen SyntaxError", "Start wird ausgegeben, danach kommt ein SyntaxError", "Start und Ende werden ausgegeben", "Python ergänzt die fehlende Klammer"], e: "Python übersetzt die ganze Datei zuerst in Bytecode. Ein Syntaxfehler verhindert schon den Start." },
+          { q: "Was ergibt dieser Ausdruck?", c: "\"Hallo Welt!\"[-1]", o: ["'!'", "'H'", "'t'", "Einen IndexError"], e: "Negative Indizes zählen von hinten, -1 ist das letzte Zeichen." }
+        ],
+        2: [
+          { q: "Was ergibt der letzte Ausdruck?", c: "li = [1, 2, 4, 3]\nli[-1]", o: ["3", "1", "4", "Einen IndexError"], e: "Negative Indizes zählen von hinten." },
+          { q: "Was ergibt der letzte Ausdruck?", c: "li = [1, 2, 4, 3]\nli[1:3]", o: ["[2, 4]", "[1, 2, 4]", "[2, 4, 3]", "[1, 2]"], e: "Start inklusive, Ende exklusiv: Index 1 und 2." },
+          { q: "Was ergibt der letzte Ausdruck?", c: "li = [1, 2, 4, 3]\nli[::-1]", o: ["[3, 4, 2, 1]", "[1, 2, 3, 4]", "[4, 3, 2, 1]", "[3]"], e: "Schrittweite -1 läuft rückwärts. Sortiert wird nichts." },
+          { q: "Was ergibt dieser Ausdruck?", c: "type((1))", o: ["<class 'int'>", "<class 'tuple'>", "<class 'list'>", "<class 'set'>"], e: "Erst das Komma macht `(1,)` zu einem Tupel." },
+          { q: "Welchen Wert hat `b` danach?", c: "a, *b, c = (1, 2, 3, 4)", o: ["[2, 3]", "(2, 3)", "2", "[1, 2, 3]"], e: "Die erweiterte Entpackung sammelt den Rest immer in einer Liste." },
+          { q: "Was ergibt der letzte Ausdruck?", c: "fundbuch = {\"schal\": 1}\nfundbuch.get(\"ausweis\", 0)", o: ["0", "None", "Einen KeyError", "'ausweis'"], e: "`get()` liefert bei fehlendem Schlüssel den Standardwert." },
+          { q: "Was ergibt dieser Ausdruck?", c: "{1, 2, 3, 4} ^ {2, 3, 5}", o: ["{1, 4, 5}", "{2, 3}", "{1, 4}", "{1, 2, 3, 4, 5}"], e: "Symmetrische Differenz: Elemente, die in genau einer der beiden Mengen liegen." },
+          { q: "Welcher dieser Werte kann kein Dictionary-Schlüssel sein?", o: ["[1, 2]", "(1, 2)", "\"schal\"", "3.14"], e: "Schlüssel müssen hashbar, praktisch also unveränderlich sein." },
+          { q: "Was gibt dieser Code aus?", c: "x = [1, 2]\ny = x\ny.append(3)\nprint(x)", o: ["[1, 2, 3]", "[1, 2]", "[3]", "None"], e: "`y = x` kopiert nicht, beide Namen zeigen auf dieselbe Liste." },
+          { q: "Welchen Wert hat `d[\"mütze\"]` am Ende?", c: "d = {}\nd.setdefault(\"mütze\", 2)\nd.setdefault(\"mütze\", 9)", o: ["2", "9", "[2, 9]", "Einen KeyError"], e: "`setdefault()` setzt nur, wenn der Schlüssel noch fehlt." }
+        ],
+        3: [
+          { q: "Was gibt diese Schleife aus?", c: "for i, raum in enumerate([\"Lesesaal\", \"Kopierraum\"]):\n    print(i, raum)", o: ["0 Lesesaal, dann 1 Kopierraum", "1 Lesesaal, dann 2 Kopierraum", "Lesesaal 0, dann Kopierraum 1", "Nur Lesesaal und Kopierraum"], e: "`enumerate()` liefert Paare aus Index (ab 0) und Wert." },
+          { q: "Wann läuft der `else`-Block eines try/except-Konstrukts?", o: ["Nur wenn im try-Block keine Exception aufgetreten ist", "Immer", "Nur wenn eine Exception aufgetreten ist", "Nur ohne except-Block"], e: "Was immer laufen soll, gehört in `finally`." },
+          { q: "Was gibt dieser Code aus?", c: "try:\n    raise IndexError(\"weg\")\nexcept IndexError:\n    print(\"A\")\nelse:\n    print(\"B\")\nfinally:\n    print(\"C\")", o: ["A und C", "A, B und C", "B und C", "Nur C"], e: "Die Exception wird abgefangen (A), deshalb entfällt else (B). finally (C) läuft immer." },
+          { q: "Was passiert in der zweiten Zeile?", c: "schluessel = {\"a\": 1, \"b\": 2}.keys()\nschluessel[0]", o: ["Ein TypeError, weil dict_keys keinen Indexzugriff kennt", "Es wird 'a' geliefert", "Es wird 1 geliefert", "Ein KeyError"], e: "dict_keys ist iterierbar, aber keine Sequenz." },
+          { q: "Was passiert beim dritten `next()`?", c: "it = iter([1, 2])\nnext(it)\nnext(it)\nnext(it)", o: ["Eine StopIteration wird ausgelöst", "Der Iterator beginnt von vorn", "Es wird None geliefert", "Ein IndexError"], e: "Ein Iterator ist nach dem letzten Element erschöpft." },
+          { q: "Was ist der Hauptvorteil von `with open(...) as f:`?", o: ["Die Datei wird automatisch geschlossen, auch bei einem Fehler", "Die Datei wird schneller gelesen", "Die Datei wird als JSON eingelesen", "Man braucht keinen Dateinamen"], e: "with ersetzt try/finally zum Aufräumen." },
+          { q: "Welchen Typ liefert `json.dumps({\"aa\": 12})`?", o: ["str", "dict", "bytes", "list"], e: "dumps steht für »dump string«: Das Objekt wird zu JSON-Text." },
+          { q: "Was gibt dieser Code aus?", c: "for z in [1, 2, 3]:\n    if z == 2:\n        break\nelse:\n    print(\"fertig\")\nprint(z)", o: ["Nur 2", "fertig und 2", "fertig und 3", "Nur 3"], e: "Das else einer Schleife läuft nur ohne break. Hier kam ein break, z ist 2." },
+          { q: "Was macht ein `except:` ohne Angabe eines Fehlertyps?", o: ["Es fängt jede Exception ab, auch Tippfehler wie einen NameError", "Es fängt nur IndexError ab", "Es fängt gar nichts ab", "Es ist ein SyntaxError"], e: "Deshalb fängt man möglichst konkrete Fehlertypen." },
+          { q: "Was passiert mit dem bisherigen Inhalt von `notizen.txt` bei `open(\"notizen.txt\", \"w\")`?", o: ["Er wird sofort gelöscht, die Datei beginnt leer", "Neuer Text wird hinten angehängt", "Die Datei wird nur gelesen", "Es gibt einen Fehler, wenn die Datei existiert"], e: "\"w\" überschreibt, \"a\" hängt an." }
+        ],
+        4: [
+          { q: "Was ergibt der Aufruf?", c: "def f(*args):\n    return args\n\nf(1, 2, 3)", o: ["(1, 2, 3)", "[1, 2, 3]", "6", "1"], e: "`*args` sammelt Positionsargumente in einem Tupel." },
+          { q: "Was ergibt der Aufruf?", c: "def g(**kwargs):\n    return kwargs\n\ng(a=1, b=2)", o: ["{'a': 1, 'b': 2}", "(1, 2)", "['a', 'b']", "Einen TypeError"], e: "`**kwargs` sammelt Schlüsselwort-Argumente in einem Dictionary." },
+          { q: "Was ergibt der letzte Ausdruck?", c: "def erstelle_addierer(x):\n    def addierer(y):\n        return x + y\n    return addierer\n\nerstelle_addierer(10)(3)", o: ["13", "10", "3", "Einen TypeError"], e: "Die innere Funktion merkt sich x = 10 (Closure)." },
+          { q: "Was ergibt dieser Ausdruck?", c: "(lambda x, y: x ** 2 + y ** 2)(2, 1)", o: ["5", "9", "3", "6"], e: "2² + 1² = 5." },
+          { q: "Was ergibt dieser Ausdruck?", c: "list(filter(lambda x: x > 5, [3, 4, 5, 6, 7]))", o: ["[6, 7]", "[5, 6, 7]", "[3, 4, 5]", "[True, True]"], e: "`filter()` behält nur Elemente, für die die Funktion True liefert." },
+          { q: "Was ergibt dieser Ausdruck?", c: "{x: x ** 2 for x in range(3)}", o: ["{0: 0, 1: 1, 2: 4}", "{1: 1, 2: 4, 3: 9}", "[0, 1, 4]", "{0, 1, 4}"], e: "Eine Dict-Comprehension erzeugt Schlüssel-Wert-Paare." },
+          { q: "Neben deinem Skript liegt eine eigene Datei `random.py`. Was lädt `import random`?", o: ["Deine eigene random.py", "Immer das eingebaute Modul", "Beide", "Einen ImportError"], e: "Der Ordner des Skripts steht im Suchpfad vor der Standardbibliothek." },
+          { q: "Was liefert der zweite Aufruf?", c: "def merke(x, liste=[]):\n    liste.append(x)\n    return liste\n\nmerke(1)\nmerke(2)", o: ["[1, 2]", "[2]", "[1]", "None"], e: "Standardwerte werden einmal beim Definieren erzeugt und dann geteilt." },
+          { q: "Was ergibt dieser Ausdruck?", c: "list(map(max, [1, 2, 3], [4, 2, 1]))", o: ["[4, 2, 3]", "[4, 4, 4]", "[1, 2, 1]", "3"], e: "`map` wendet max paarweise an: max(1, 4), max(2, 2), max(3, 1)." },
+          { q: "Was ergibt dieser Ausdruck?", c: "{x for x in \"abcddeef\" if x not in \"abc\"}", o: ["{'d', 'e', 'f'}", "['d', 'd', 'e', 'e', 'f']", "{'a', 'b', 'c'}", "'def'"], e: "Eine Set-Comprehension: Duplikate verschwinden." }
+        ],
+        5: [
+          { q: "Was bekommt eine mit `@classmethod` markierte Methode als erstes Argument?", o: ["Die Klasse, üblicherweise cls genannt", "Die Instanz (self)", "Gar nichts", "Immer die oberste Elternklasse"], e: "Klassenmethoden arbeiten mit der Klasse." },
+          { q: "Was unterscheidet eine `@staticmethod` von einer Instanzmethode?", o: ["Sie erhält weder self noch cls automatisch", "Sie kann nur einmal aufgerufen werden", "Sie ist automatisch privat", "Sie muss überschrieben werden"], e: "Eine statische Methode ist eine gewöhnliche Funktion im Namensraum der Klasse." },
+          { q: "Was bewirkt `@property` über einer Methode `gesperrt(self)`?", o: ["Man liest den Wert mit k.gesperrt statt k.gesperrt()", "Die Methode wird statisch", "Das Attribut wird unlesbar", "Die Methode läuft einmal beim Erzeugen"], e: "Eine Property macht aus einer Methode einen Getter." },
+          { q: "Was macht `super().__init__(inhaber)` im Initialisierer einer Unterklasse?", o: ["Es ruft den Initialisierer der Elternklasse auf", "Es erzeugt ein zweites Objekt", "Es löscht geerbte Attribute", "Es macht die Klasse abstrakt"], e: "So übernimmt die Unterklasse die Initialisierung der Elternklasse." },
+          { q: "`class C(A, B):` – beide Eltern definieren `vorzeigen()`, C nicht. Welche Version nutzt C?", o: ["Die von A, weil A in der MRO vor B steht", "Die von B", "Beide nacheinander", "Es gibt einen Fehler"], e: "Python sucht entlang der Method Resolution Order (`C.__mro__`)." },
+          { q: "Was ergibt der letzte Ausdruck?", c: "def doppelte_zahlen(iterable):\n    for i in iterable:\n        yield i + i\n\nlist(doppelte_zahlen([1, 2, 3]))", o: ["[2, 4, 6]", "[1, 2, 3, 1, 2, 3]", "[1, 4, 9]", "Ein Generator-Objekt"], e: "`yield` liefert die Werte einzeln, `list()` sammelt sie ein." },
+          { q: "Ein Dekorator gibt `wrapper` zurück, ohne `@wraps(func)`. Was liefert dann `meine_funktion.__name__`?", o: ["'wrapper'", "'meine_funktion'", "None", "'log_funktion'"], e: "`functools.wraps` kopiert Name und Docstring der ursprünglichen Funktion zurück." },
+          { q: "Was liefert der zweite `list()`-Aufruf?", c: "werte = (-x for x in [1, 2, 3])\nlist(werte)\nlist(werte)", o: ["[]", "[-1, -2, -3]", "[1, 2, 3]", "Eine StopIteration"], e: "Ein Generator lässt sich nur einmal durchlaufen." },
+          { q: "Es gilt `class Studierendenausweis(Ausweis)`, `s` ist ein Studierendenausweis. Was liefert `isinstance(s, Ausweis)`?", o: ["True", "False", "Einen TypeError", "None"], e: "Eine Instanz einer Unterklasse ist immer auch eine Instanz der Elternklasse." },
+          { q: "Welche Methode definierst du, damit `print(obj)` einen lesbaren Text zeigt?", o: ["__str__", "__init__", "__print__", "__text__"], e: "`__str__` liefert die Textdarstellung für print() und str()." }
+        ]
+      };
+
+      /* =========================================================
+         HILFSFUNKTIONEN
+         ========================================================= */
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+      const inl = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+      const KW = new Set("and as assert break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(" "));
+      const KC = new Set(["True", "False", "None"]);
+      function hl(src) {
+        let out = "", i = 0;
+        const n = src.length, idRe = /[A-Za-z_][A-Za-z0-9_]*/y;
+        while (i < n) {
+          const ch = src[i];
+          if (ch === "#") {
+            let j = src.indexOf("\n", i); if (j < 0) j = n;
+            out += '<span class="cm">' + esc(src.slice(i, j)) + "</span>"; i = j; continue;
+          }
+          if (ch === '"' || ch === "'") {
+            const tri = src.startsWith(ch + ch + ch, i), q = tri ? ch + ch + ch : ch;
+            let j = i + q.length;
+            while (j < n) {
+              if (src[j] === "\\") { j += 2; continue; }
+              if (src.startsWith(q, j)) { j += q.length; break; }
+              if (!tri && src[j] === "\n") break;
+              j++;
+            }
+            out += '<span class="st">' + esc(src.slice(i, j)) + "</span>"; i = j; continue;
+          }
+          if (ch === "@") {
+            idRe.lastIndex = i + 1; const m = idRe.exec(src);
+            if (m) {
+              let w = "@" + m[0], j = i + w.length;
+              while (src[j] === ".") { idRe.lastIndex = j + 1; const m2 = idRe.exec(src); if (!m2) break; w += "." + m2[0]; j = i + w.length; }
+              out += '<span class="dc">' + esc(w) + "</span>"; i = j; continue;
+            }
+          }
+          idRe.lastIndex = i; const m = idRe.exec(src);
+          if (m) {
+            const w = m[0];
+            out += KW.has(w) ? '<span class="kw">' + w + "</span>" : KC.has(w) ? '<span class="kc">' + w + "</span>" : w;
+            i += w.length; continue;
+          }
+          out += esc(ch); i++;
+        }
+        return out;
+      }
+      function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[b[i], b[j]] = [b[j], b[i]]; } return b; }
+      const ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+      const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+      /* =========================================================
+         ZUSTAND
+         ========================================================= */
+      const KEY = "pythonKrimi.v2";
+      const fresh = () => ({ unlocked: [true, true, false, false, false, false, false], passed: [false, false, false, false, false, false, false], deep: [false, false, false, false, false, false], active: 0 });
+      const state = fresh();
+      function load(src) {
+        if (!src) return;
+        if (Array.isArray(src.unlocked) && src.unlocked.length === 7) state.unlocked = src.unlocked.map(Boolean);
+        if (Array.isArray(src.passed) && src.passed.length === 7) state.passed = src.passed.map(Boolean);
+        if (Array.isArray(src.deep) && src.deep.length === 6) state.deep = src.deep.map(Boolean);
+        if (Number.isInteger(src.active) && src.active >= 0 && src.active <= 6 && state.unlocked[src.active]) state.active = src.active;
+        state.unlocked[0] = state.unlocked[1] = true;
+      }
+      try { load(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) { }
+      try { load(window.claude && window.claude.hot && window.claude.hot.data); } catch (e) { }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { } }
+      try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => JSON.parse(JSON.stringify(state))); } catch (e) { }
+
+      /* =========================================================
+         DARSTELLUNG
+         ========================================================= */
+      function drawBarcode() {
+        let s = 4711815, x = 0, out = "";
+        while (x < 250) {
+          s = s * 16807 % 2147483647;
+          const w = 1 + s % 4, gap = 1 + (s >> 3) % 3;
+          out += '<rect x="' + x + '" y="0" width="' + w + '" height="34" fill="#15212c"/>';
+          x += w + gap;
+        }
+        $("barcode").innerHTML = out;
+      }
+      function renderCard() {
+        const found = state.unlocked[6];
+        $("stampT").textContent = found ? "GEFUNDEN" : "VERMISST";
+        const col = found ? "#245078" : "#c0392b";
+        $("stampT").setAttribute("fill", col); $("stampR").setAttribute("stroke", col);
+        $("stampG").setAttribute("transform", found ? "translate(300 128) rotate(-6)" : "translate(300 128) rotate(-14)");
+        $("factStatus").textContent = found ? (state.passed[6] ? "Fall gelöst" : "gefunden") : "vermisst";
+      }
+      function renderRoute() {
+        $("route").innerHTML = ST.map(s => {
+          const un = state.unlocked[s.id], done = s.id > 0 && state.passed[s.id], act = state.active === s.id;
+          const cls = [un ? "unlocked" : "", done ? "done" : "", act ? "active" : ""].join(" ");
+          const inner = !un ? ICON_LOCK : done ? ICON_OK : (s.id === 0 ? "P" : s.id === 6 ? "!" : s.id);
+          const lineDone = s.id === 0 ? state.passed[1] : done;
+          return '<li class="' + (lineDone ? "done" : "") + '"><button class="stop ' + cls + '" data-st="' + s.id + '"' + (un ? "" : " disabled") + (act ? ' aria-current="step"' : "") +
+            ' aria-label="' + esc(s.place + ", " + s.title + (un ? "" : ", gesperrt")) + '"><span class="node">' + inner + '</span><span class="pl">' + esc(s.place) + '</span><span class="tm">' + esc(s.time) + "</span></button></li>";
+        }).join("");
+      }
+      function renderNotebook() {
+        const n = [1, 2, 3, 4, 5].filter(i => state.passed[i]).length;
+        const d = [1, 2, 3, 4, 5].filter(i => state.deep[i]).length;
+        $("progLabel").textContent = n + " von 5 Stationen gelöst" + (state.passed[6] ? " · Abschlussverhör bestanden" : "");
+        $("progFill").style.width = (n / 5 * 100) + "%";
+        $("deepLabel").textContent = "Vertiefungen: " + d + " von 5 (freiwillig)";
+        $("factClues").textContent = n + " / 5";
+        $("clues").innerHTML = [1, 2, 3, 4, 5].map(i => {
+          const vt = state.deep[i] ? '<span class="vt">Vertiefung bestanden</span>' : "";
+          return state.passed[i]
+            ? "<li><b>Spur " + i + " · " + esc(ST[i].place) + "</b>" + esc(CLUES[i]) + (vt ? "<br>" + vt : "") + "</li>"
+            : '<li class="no"><b>Spur ' + i + " · " + esc(ST[i].place) + "</b>Noch nicht gesichert." + (vt ? "<br>" + vt : "") + "</li>";
+        }).join("");
+      }
+      function renderDoc() {
+        const d = $("doc"), id = state.active;
+        if (!state.unlocked[id]) {
+          d.innerHTML = '<div class="locked">' + ICON_LOCK + "<p>Diese Station ist noch versiegelt. Bestehe das Verhör der vorherigen Station oder gib im Notizbuch einen Zugangscode ein.</p></div>";
+          return;
+        }
+        d.innerHTML = CONTENT[id];
+        d.querySelectorAll("pre.py[data-k]").forEach(p => { p.innerHTML = hl(CODE[p.dataset.k] || ""); });
+      }
+      function render() { renderRoute(); renderDoc(); renderNotebook(); renderCard(); save(); }
+      function go(id) {
+        if (!state.unlocked[id]) return;
+        state.active = id; render();
+        $("doc").focus({ preventScroll: true });
+        const top = $("doc").getBoundingClientRect().top + window.scrollY - 12;
+        if (window.scrollY > top) window.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+
+      /* =========================================================
+         VERHÖR
+         kind: "p" Pflicht (Station n), "v" Vertiefung (Station n), "f" Finale
+         ========================================================= */
+      const quiz = { kind: null, n: 0, qs: [], i: 0, ans: [] };
+      function buildQuestions(kind, n) {
+        let pool;
+        if (kind === "f") {
+          pool = [];
+          for (let u = 1; u <= 5; u++) pool = pool.concat(shuffle(QUIZ[u]).slice(0, 6));
+          pool = pool.concat(FINALE_EXTRA);
+        } else pool = kind === "v" ? VQUIZ[n] : QUIZ[n];
+        return shuffle(pool).map(q => ({ q: q.q, c: q.c, e: q.e, opts: shuffle(q.o.map((t, k) => ({ t, ok: k === 0 }))) }));
+      }
+      function quizTitle() { return quiz.kind === "f" ? "Abschlussverhör" : (quiz.kind === "v" ? "Vertiefung · Station " : "Verhör · Station ") + quiz.n; }
+      function startQuiz(kind, n) {
+        Object.assign(quiz, { kind, n, qs: buildQuestions(kind, n), i: 0 });
+        quiz.ans = new Array(quiz.qs.length).fill(null);
+        $("overlay").classList.add("open"); document.body.style.overflow = "hidden";
+        renderQuestion();
+      }
+      function renderQuestion() {
+        const q = quiz.qs[quiz.i], tot = quiz.qs.length, sel = quiz.ans[quiz.i];
+        $("modal").innerHTML =
+          '<div class="mhead"><h3>' + quizTitle() + '</h3><span class="small">Frage ' + (quiz.i + 1) + " von " + tot + "</span></div>" +
+          '<div class="qbar"><i style="width:' + (quiz.i / tot * 100) + '%"></i></div>' +
+          '<p class="qtext">' + inl(q.q) + "</p>" +
+          (q.c ? '<pre class="py">' + hl(q.c) + "</pre>" : "") +
+          '<div class="opts" role="radiogroup">' + q.opts.map((o, k) =>
+            '<button class="opt' + (sel === k ? " sel" : "") + '" role="radio" aria-checked="' + (sel === k) + '" data-opt="' + k + '"><span class="k">' + "ABCD"[k] + "</span><span>" + esc(o.t) + "</span></button>").join("") + "</div>" +
+          '<div class="mfoot"><button class="ghost" data-act="close">Abbrechen</button><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          (quiz.i > 0 ? '<button class="ghost" data-act="back">Zurück</button>' : "") +
+          '<button class="btn" data-act="next"' + (sel === null ? " disabled" : "") + ">" + (quiz.i === tot - 1 ? "Auswertung" : "Weiter") + "</button></div></div>";
+        const first = $("modal").querySelector(".opt.sel") || $("modal").querySelector(".opt");
+        if (first) first.focus({ preventScroll: true });
+        $("overlay").scrollTop = 0;
+      }
+      function showResult() {
+        const tot = quiz.qs.length, k = quiz.kind, n = quiz.n;
+        let right = 0; const wrong = [];
+        quiz.qs.forEach((q, i) => { const a = quiz.ans[i]; if (a !== null && q.opts[a].ok) right++; else wrong.push(i); });
+        const pct = Math.round(right / tot * 100), th = THRESH[k], pass = pct >= th;
+        if (pass) {
+          if (k === "p") { state.passed[n] = true; state.unlocked[n + 1] = true; }
+          else if (k === "v") state.deep[n] = true;
+          else state.passed[6] = true;
+        }
+        save(); renderRoute(); renderNotebook(); renderCard();
+        let body = "", verdict = pass ? "VERHÖR BESTANDEN" : "NICHT BESTANDEN", actions;
+        if (k === "f" && pass) {
+          verdict = "FALL GESCHLOSSEN";
+          body = '<div class="cluebox"><strong>Fall endgültig geschlossen.</strong> Du hast den Stoff aller fünf Kurswochen auf Prüfungsniveau wiederholt. Viel Erfolg in der Klausur am Montag.</div>';
+          actions = '<button class="btn" data-act="close">Akte schließen</button>';
+        } else if (k === "p" && pass) {
+          const nx = ST[n + 1];
+          body = '<div class="cluebox"><strong>Neue Spur im Notizbuch:</strong><br>' + esc(CLUES[n]) + "</div>" +
+            "<p>Zugangscode für " + esc(nx.place) + ':</p><div class="codeshow">' + CODES[n] + "</div>" +
+            '<p class="small">Die nächste Station ist bereits geöffnet. Notiere den Code, um später auf einem anderen Gerät weiterzumachen.</p>';
+          actions = '<button class="btn" data-act="nextst">Weiter zu ' + esc(nx.place) + "</button>";
+        } else if (k === "v" && pass) {
+          verdict = "VERTIEFUNG BESTANDEN";
+          body = '<p>Stark: Du kennst auch den Stoff jenseits des Kurses. Das ist im Notizbuch vermerkt.</p>';
+          actions = '<button class="btn" data-act="close">Zurück zur Station</button>';
+        } else {
+          body = "<p>Du brauchst mindestens " + th + "&nbsp;%. " + (k === "v" ? "Die Vertiefung ist freiwillig und sperrt nichts. " : "") + "Lies die Erklärungen unten und tritt noch einmal an: Fragen und Antworten werden neu gemischt.</p>";
+          actions = '<button class="btn" data-act="retry">Noch einmal</button><button class="ghost" data-act="close">Erst nachlesen</button>';
+        }
+        const review = wrong.length ? '<div class="review"><p><strong>' + (pass ? "Daneben lagen:" : "Das solltest du wiederholen:") + "</strong></p>" + wrong.map(i => {
+          const q = quiz.qs[i], a = quiz.ans[i], ok = q.opts.find(o => o.ok);
+          return "<details><summary>" + inl(q.q) + "</summary>" +
+            (q.c ? '<pre class="py">' + hl(q.c) + "</pre>" : "") +
+            '<p>Deine Antwort: <span class="bad">' + esc(a === null ? "keine" : q.opts[a].t) + '</span></p><p>Richtig: <span class="ok">' + esc(ok.t) + "</span></p><p>" + inl(q.e) + "</p></details>";
+        }).join("") + "</div>" : "";
+        $("modal").innerHTML =
+          '<div class="mhead"><h3>Auswertung</h3><button class="ghost" data-act="close">Schließen</button></div>' +
+          '<p class="small" style="margin:0 0 4px;text-align:center">' + quizTitle() + "</p>" +
+          '<div class="result ' + (pass ? "pass" : "fail") + '"><div>' + right + " von " + tot + ' Fragen richtig</div><div class="score">' + pct + '&nbsp;%</div>' +
+          '<div class="verdict">' + verdict + "</div>" + body + "</div>" + review +
+          '<div class="mfoot" style="justify-content:center">' + actions + "</div>";
+        $("overlay").scrollTop = 0;
+        const b = $("modal").querySelector(".btn"); if (b) b.focus({ preventScroll: true });
+      }
+      function closeQuiz() { $("overlay").classList.remove("open"); document.body.style.overflow = ""; }
+
+      /* =========================================================
+         EREIGNISSE
+         ========================================================= */
+      document.addEventListener("click", ev => {
+        const t = ev.target.closest("[data-st],[data-go],[data-quiz],[data-vquiz],[data-opt],[data-act]");
+        if (!t) return;
+        if (t.dataset.st !== undefined) go(+t.dataset.st);
+        else if (t.dataset.go !== undefined) go(+t.dataset.go);
+        else if (t.dataset.quiz !== undefined) { const n = +t.dataset.quiz; startQuiz(n === 6 ? "f" : "p", n); }
+        else if (t.dataset.vquiz !== undefined) startQuiz("v", +t.dataset.vquiz);
+        else if (t.dataset.opt !== undefined) { quiz.ans[quiz.i] = +t.dataset.opt; renderQuestion(); }
+        else {
+          const a = t.dataset.act;
+          if (a === "close") closeQuiz();
+          else if (a === "back") { quiz.i--; renderQuestion(); }
+          else if (a === "next") { if (quiz.ans[quiz.i] === null) return; if (quiz.i < quiz.qs.length - 1) { quiz.i++; renderQuestion(); } else showResult(); }
+          else if (a === "retry") startQuiz(quiz.kind, quiz.n);
+          else if (a === "nextst") { const nx = quiz.n + 1; closeQuiz(); go(nx); }
+        }
+      });
+      document.addEventListener("keydown", ev => {
+        if (!$("overlay").classList.contains("open")) return;
+        if (ev.key === "Escape") closeQuiz();
+        const opt = document.activeElement && document.activeElement.closest && document.activeElement.closest(".opt");
+        if (opt && (ev.key === "ArrowDown" || ev.key === "ArrowUp")) {
+          ev.preventDefault();
+          const all = [...$("modal").querySelectorAll(".opt")], k = all.indexOf(opt);
+          all[(k + (ev.key === "ArrowDown" ? 1 : all.length - 1)) % all.length].focus();
+        }
+      });
+      $("codeForm").addEventListener("submit", ev => {
+        ev.preventDefault();
+        const v = $("codeIn").value.trim().toUpperCase().replace(/\s+/g, "");
+        const hit = Object.keys(CODES).find(k => CODES[k] === v);
+        if (!hit) { $("codeMsg").textContent = v ? "Dieser Code passt zu keiner Station. Prüfe Bindestrich und Ziffern." : "Bitte einen Code eingeben."; return; }
+        const n = +hit;
+        for (let i = 1; i <= n; i++) { state.passed[i] = true; state.unlocked[i] = true; }
+        state.unlocked[n + 1] = true;
+        $("codeIn").value = "";
+        $("codeMsg").textContent = "Code akzeptiert: " + ST[n + 1].place + " ist geöffnet.";
+        go(n + 1);
+      });
+      let resetArmed = false;
+      $("resetBtn").addEventListener("click", () => {
+        if (!resetArmed) { resetArmed = true; $("resetBtn").textContent = "Wirklich alles zurücksetzen?"; setTimeout(() => { resetArmed = false; $("resetBtn").textContent = "Fortschritt zurücksetzen"; }, 4000); return; }
+        resetArmed = false; $("resetBtn").textContent = "Fortschritt zurücksetzen";
+        Object.assign(state, fresh());
+        $("codeMsg").textContent = "Fortschritt gelöscht."; render();
+      });
+
+      drawBarcode();
+      render();
+    }
+  </script>
+</body>
+
+</html>
